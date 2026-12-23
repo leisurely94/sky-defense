@@ -88,3 +88,74 @@ body.flight-phone{margin:0;overflow:hidden;overscroll-behavior:none;touch-action
   #r153Menu .r153-hero-copy{bottom:10px}
   #r153Menu .r153-hero-title{font-size:24px}
 }
+
+/* Short landscape screens: reserve the safe edges and keep actions reachable. */
+@media (orientation:landscape) and (max-height:540px) {
+  #ovOver,#ovShop,#ovRogue {
+    padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right))
+            max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+    height:100vh;height:100dvh;box-sizing:border-box;
+  }
+  #ovOver .card,#ovShop .card,#ovRogue .card {
+    width:100%;max-width:1060px;max-height:100%;padding:0 12px;
+    box-sizing:border-box;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+    scroll-padding-bottom:58px;overflow-wrap:anywhere;
+  }
+  #ovOver .card>.btns,#ovShop .shop-footer {
+    position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:nowrap;gap:8px;
+    margin:8px 0 0;padding:6px 0;background:#091321;
+    box-shadow:0 -1px #305166,0 -6px 10px #06101cd9;
+  }
+  #ovOver .btns button,#ovShop .shop-footer .btn {
+    flex:1;min-width:0;min-height:44px;padding:5px 3px;font-size:14px;line-height:1.2;
+  }
+  #ovOver h1,#ovRogue h1 {font-size:21px;line-height:1.25;margin:10px 0 4px}
+  #ovOver h2,#ovShop h2 {margin:9px 0 5px;font-size:15px}
+  #ovOver .sub,#ovOver .statline,#ovShop .sub {font-size:13px;line-height:1.5;margin:4px 0}
+  #ovOver .statline {gap:5px 14px}
+  #ovOver .damage-detail {width:100%;margin:0}
+  #ovOver summary {padding:10px 0}
+  #ovOver .damage-detail p {margin:0 0 5px}
+  #ovShop .shop-head {
+    position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,34%);
+    gap:3px 12px;align-items:center;background:none;padding:5px 0;
+  }
+  #ovShop .shop-head::before,#ovShop .shop-title-row::after,#ovShop .card::before {display:none}
+  #ovShop .shop-title-row {padding:0;margin:0;gap:5px;flex-wrap:wrap}
+  #ovShop .shop-title-row h1 {font-size:20px;letter-spacing:0}
+  #ovShop .shop-head-actions {gap:4px}
+  #ovShop .shop-head-actions .btn {font-size:13px;padding:5px 8px;min-height:40px}
+  #ovShop #shopInfo {grid-column:1;margin:0;font-size:13px;letter-spacing:0}
+  #ovShop .difficulty-choice {grid-column:2;grid-row:1/3;margin:0;font-size:11px;line-height:1.25}
+  #ovShop .difficulty-choice select {margin-top:3px;width:100%;min-width:0;min-height:38px;padding:4px;font-size:13px}
+  #ovShop .shop-tabs,#ovShop .shop-status,#ovShop .dev-jump-panel {grid-column:1/-1;margin:0}
+  #ovShop .shop-tabs {display:flex;flex-wrap:nowrap;overflow-x:auto}
+  #ovShop .shop-tabs button {flex:1 0 64px;min-height:40px;font-size:13px;letter-spacing:0}
+  #ovShop .shop-status {font-size:12px;line-height:1.35;padding:4px 8px}
+  #ovShop .shop-status:empty {display:none}
+  #ovShop .shopgrid {grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:8px}
+  #ovShop .shopcard {padding:10px}
+  #ovShop .shop-footer {background:#071219}
+  #ovBasic .shop-head,#ovChipWarehouse .shop-head {position:static}
+}
+#tdResult {display:none}
+@media (orientation:landscape) and (max-height:540px) {
+  #ovOver h1 {position:sticky;top:0;z-index:2;margin:0;padding:7px 0;background:#0a1220}
+  #ovOver .card {scroll-padding-top:42px}
+  #ovOver summary {min-height:44px;box-sizing:border-box}
+  #ovOver .damage-detail {order:1}
+  body:has(:is(#ovShop,#ovOver):not(.hide)) #achToast {
+    pointer-events:none;top:5px;font-size:11px;padding:3px 6px;opacity:.85;
+  }
+  #tdResult:not([hidden]) {
+    display:flex;position:fixed;inset:0;z-index:60;box-sizing:border-box;
+    height:100vh;height:100dvh;background:#030912e8;align-items:center;justify-content:center;
+    padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
+            max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  }
+  #tdResult .card {max-height:100%;padding:12px 18px 0;box-sizing:border-box;text-align:center;touch-action:pan-y}
+  #tdResult h1 {font-size:24px;margin:0 0 8px;color:#ffd166}
+  #tdResult p {font-size:15px;margin:6px 0;color:#d5edf9;white-space:pre-line;line-height:1.65}
+  #tdResult .btns {position:sticky;bottom:0;padding:10px 0;background:#0a1220}
+  #tdResult button {flex:1;min-height:46px}
+}
