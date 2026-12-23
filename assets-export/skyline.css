@@ -1,0 +1,41 @@
+#skylineCanvas{position:absolute;z-index:0;pointer-events:none;max-width:none;max-height:none;aspect-ratio:auto;margin:0}
+.stage.sky-live #cv{background:transparent}
+#skyHero:not([hidden]){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none}
+#skySwitch:not([hidden]){position:absolute;z-index:7;left:20px;top:52px;color:#eaffff;background:#071f34db;border:1px solid #86f3ee99;border-radius:5px;padding:10px 14px;font:600 13px system-ui;cursor:pointer;box-shadow:0 4px 18px #05101e40}
+#skySwitch:hover{background:#16546c}
+#r153Menu .r153-head-tools{margin-right:92px}
+#r153Menu .r153-primary{background:linear-gradient(105deg,#98f8e9,#48cdd9);border:1px solid #abfff7;color:#082434;font-weight:900;letter-spacing:.24em;box-shadow:0 3px 20px #3ce9ed22}
+#r153Menu .r153-primary:hover{filter:brightness(1.12)}
+#r153Menu .r153-terminal{background:radial-gradient(ellipse at 88% 0,#153850,#071723 61%,#06111c)}
+#r153Menu .r153-nav.on{color:#97fff2;box-shadow:inset 0 3px #60e4dd;background:#123342}
+#r153Menu .r153-hero-copy:before{z-index:-1}
+.stage.sky-live #hud{background:linear-gradient(110deg,#0b2235,#071525 65%,#10293b);border-bottom:1px solid #448494;box-shadow:0 6px 26px #01102442;font-variant-numeric:tabular-nums}
+.sky-live #hud .vital-row{color:#aacbdd}
+.sky-live #hud .vital-row b{color:#effcff}
+.sky-live #hud .bar{background:#213c51;border-radius:2px}
+.sky-live #hpBar{background:linear-gradient(90deg,#15b8b6,#79ffe1)}
+.sky-live #enemyHpBar{background:linear-gradient(90deg,#f54d69,#ff9974)}
+.sky-live #arBar,.sky-live #enemyShieldBar{background:linear-gradient(90deg,#477de0,#76d9ff)}
+.sky-live #hud .hudbtn,.sky-live #touchBtnView{background:#10334b;border:1px solid #508da4;color:#c6ffff}
+@media(max-width:700px){#skySwitch:not([hidden]){top:30px;left:8px;padding:6px;font-size:11px}#r153Menu .r153-head-tools{margin-right:0}}
+#skyHero[hidden],#skySwitch[hidden]{display:none!important}
+#skyInstruments{pointer-events:none;color:#b8c9dc;font:13px/1.95 system-ui}
+#skyInstruments aside{position:fixed;width:108px;top:49%;transform:translateY(-50%);padding-left:8px;border-left:1px solid #1c3444}
+#skyInstruments aside:first-child{left:calc(var(--gap) - 54px)}
+#skyInstruments aside:last-child{right:calc(var(--gap) - 54px)}
+#skyInstruments small{display:block;font:600 10px/2 monospace;letter-spacing:1px;color:#58c6d2}
+#skyInstruments strong{color:#effdff;font-size:17px;letter-spacing:.08em}
+#skyInstruments hr{border:none;border-top:1px solid #234052;margin:11px 0}
+#skyInstruments b{display:block;margin-bottom:10px}
+#skyInstruments span{white-space:pre-line;font-variant-numeric:tabular-nums}
+#skyInstruments kbd{display:inline-block;width:21px;text-align:center;border-radius:4px;color:#bcfffa;background:#102531;line-height:18px;margin-right:5px}
+/* Keep launch reachable even on a short landscape display. */
+@media(max-height:660px){
+  #r153Menu .r153-terminal{overflow-y:auto;overscroll-behavior:contain;padding:9px 12px 20px;touch-action:pan-y}
+  #r153Menu .r153-head{order:-2}
+  #r153Menu .r153-actions{order:-1;padding:5px 0;position:sticky;top:0;z-index:5;background:#0c2233}
+  #r153Menu .r153-mode-cards{min-height:144px}
+  #r153Menu .r153-stage-cards{min-height:164px}
+  #r153Menu .r153-status{flex-shrink:0}
+  #skySwitch:not([hidden]){top:33px;padding:6px 9px;font-size:11px}
+}

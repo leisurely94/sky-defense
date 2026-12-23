@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>苍穹防线：纵向飞行射击</title>
+<title>苍穹防线 · 雾港夜航</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060d18'/%3E%3Cpath d='M16 4 L20 20 L16 17 L12 20 Z' fill='%234fc3f7'/%3E%3Ccircle cx='16' cy='12' r='2' fill='%23ffd166'/%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -606,6 +606,8 @@
 <script src="assets-export/three.min.js"></script>
 <script src="assets-export/jungle-showcase3d.js"></script>
 <script src="assets-export/world4k.js"></script>
+<script src="assets-export/skyline.js"></script>
+<link rel="stylesheet" href="assets-export/skyline.css">
 </head>
 <body>
 <div class="stage">
@@ -680,6 +682,8 @@
 
   <div id="r153Menu" class="r153-menu" aria-label="舰队战术终端">
     <section class="r153-hero">
+      <canvas id="skyHero" hidden></canvas>
+      <button type="button" id="skySwitch" hidden onclick="Skyline.toggle();r153Sync()">45° 夜航 3D</button>
       <div id="r157HeroScroll" class="r157-hero-scroll"><div id="r157HeroTrack" class="r157-hero-track"><div class="r157-hero-pane"></div><div class="r157-hero-pane"></div></div></div>
       <img id="r153HeroImg" class="r153-hero-img" alt="">
       <div class="r153-hero-shade"></div>\n      <div class="r153-hero-panel"></div>
@@ -24981,6 +24985,12 @@ window.addEventListener("keydown",e=>{
   else if(G.paused && !G.trialDone && $("r179TrialStart") && $("r179TrialStart").style.display==="flex"){e.preventDefault();startTrial();}
 });
 function toggleJungleShowcase3D() {
+  if(Skyline.eligible(G.playMode)&&Skyline.available&&!G.pseudoSample&&!G.pseudoTrial&&G.mode==="play"){
+    if(G.showcase3D){G.showcase3D=false;G.viewMode="topdown";if(!Skyline.enabled)Skyline.toggle();}
+    else if(Skyline.enabled){Skyline.toggle();G.viewMode="topdown";}
+    else {G.showcase3D=true;G.viewMode="pseudo3d";}
+    floatText(CFG.W/2,CFG.H*.34,G.showcase3D?"原版 30°":Skyline.enabled?"雾港夜航 45°":"原版 2D");return;
+  }
   // 第二十四轮：恢复第 18 次定稿背景；丛林沿用 F7，其余主题使用原生 4K 长图。
   if (!["normal","story","developer","rogue"].includes(G.playMode)) {
     floatText(CFG.W/2,CFG.H*.34,"当前模式不支持 3D 背景");return;
@@ -25925,6 +25935,10 @@ function drawPlayerBulletV2(ctx,b,opts={}){
   ctx.restore();
 }
 function drawEnemyBulletV2(ctx,b,opts={}){
+  if(cityFrame && b.r>0){
+    ctx.save();ctx.fillStyle="rgba(3,10,27,.74)";
+    ctx.beginPath();ctx.arc(b.x,b.y,b.r+1.6,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
   if(b.target==="transport"){ctx.save();ctx.strokeStyle="#ff9f43";ctx.lineWidth=2;ctx.strokeRect(b.x-b.r-3,b.y-b.r-3,2*b.r+6,2*b.r+6);ctx.restore();}
   if(b.kind==="pierce"){
     const ang=isPseudo3D()?pseudoScreenAngle(b.x,b.y,b.vx,b.vy):Math.atan2(b.vy||1,b.vx||0);
@@ -26431,6 +26445,7 @@ function drawBombFlashFx(ctx){
   ctx.fillStyle="rgba(255,150,60,.10)";ctx.fillRect(0,0,CFG.W,CFG.H);
   ctx.restore();
 }
+let cityFrame=false;
 function drawClassicWorld(ctx) {
   const pseudo = isPseudo3D();
   const wrap = (x, y, fn) => pseudo ? pseudoWrap(ctx, x, y, fn) : fn();
@@ -26438,7 +26453,7 @@ function drawClassicWorld(ctx) {
 
   if (G.mode === "play" || G.mode === "shop") {
     const blink = G.invuln > 0 && Math.floor(G.invuln * 12) % 2 === 0;
-    if (!blink) wrap(G.x, G.y, () => drawPlayer(ctx));
+    if (!blink && !cityFrame) wrap(G.x, G.y, () => drawPlayer(ctx));
     awVfxDrawShockwaves(ctx);
     drawWingmen(ctx);
     drawSwarm(ctx);
@@ -26523,9 +26538,17 @@ function render() {
   ctx.imageSmoothingQuality = "high";
   ctx.save();
   ctx.setTransform(viewScale, 0, 0, viewScale, 0, 0);
+  const shakeX=G.shake>0?R(-G.shake,G.shake)*.5:0,shakeY=G.shake>0?R(-G.shake,G.shake)*.5:0;
+  cityFrame=Skyline.draw(G,shakeX,shakeY);
+  if(cityFrame){
+    ctx.clearRect(0,0,CFG.W,CFG.H);
+    ctx.translate(shakeX,shakeY);
+    drawClassicWorld(ctx);
+    ctx.restore();return;
+  }
   if (isTowerDefense() && G.td && G.mode === "play") { drawTowerDefense(ctx); ctx.restore(); return; }
   if (isExplore() && G.ex && G.mode === "play") { drawExplore(ctx); ctx.restore(); return; }
-  if (G.shake > 0) ctx.translate(R(-G.shake, G.shake) * 0.5, R(-G.shake, G.shake) * 0.5);
+  if (G.shake > 0) ctx.translate(shakeX,shakeY);
   if (isPseudo3D()) {
     const showcase3D=drawJungleShowcaseBackground(ctx);
     if(!showcase3D) drawPseudoBackground(ctx);
@@ -27428,6 +27451,13 @@ function drawPlayerHitbox(ctx) {
   if(G.mode!=="play"&&G.mode!=="shop")return;
   const box=playerHitbox(),cyan=G.invuln>0;
   ctx.save();ctx.translate(box.x,box.y);ctx.globalAlpha=1;
+  if(cityFrame){
+    ctx.beginPath();ctx.arc(0,0,box.radius,0,Math.PI*2);
+    ctx.strokeStyle="#031a35";ctx.lineWidth=4;ctx.stroke();
+    ctx.strokeStyle=cyan?"#62fff1":"#fff3a1";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(0,0,2,0,Math.PI*2);ctx.fill();
+    ctx.restore();return;
+  }
   // 细环提示真实radius，不再用高亮实心圆盖住机甲。
   ctx.strokeStyle=cyan?"rgba(158,251,234,.72)":"rgba(255,242,168,.30)";ctx.lineWidth=1.2;
   ctx.beginPath();ctx.arc(0,0,box.radius+1,0,Math.PI*2);ctx.stroke();
@@ -27512,6 +27542,7 @@ function drawXblaster(ctx,x,y,size,tilt=0){
   ctx.restore();
 }
 function drawWingmen(ctx) {
+  if(cityFrame){drawDroneWings(ctx);return;}
   const wEdge=clamp((G.x-CFG.W/2)/(CFG.W/2),-1,1);
   const wDeg=Math.abs(wEdge)*36;
   const wBase=(typeof isExplore==='function'&&isExplore())?"wing":"wing_baseP";
@@ -27601,12 +27632,12 @@ function drawEnemy(ctx,e) {
   const baseSize=display[key]||display[key2]||sizes[e.type]||46;
   const trialMul=G.pseudoTrial&&(PSEUDO_ENEMY_IDS.has(e.type)||e.type==='fighter')?.78:1;
   const pseudoMul=(isPseudo3D()&&e.domain==='air')?0.63:1;
-  if(alpha>.01){
+  if(!(cityFrame&&e.domain==="air")&&alpha>.01){
     if(mirror){ctx.save();ctx.translate(e.x*2,0);ctx.scale(-1,1);}
     drawPlane(ctx,key,e.x,e.y,baseSize*trialMul*pseudoMul,angle,false,true,alpha);
     if(mirror)ctx.restore();
   }
-  if(key2&&alpha2>.01){
+  if(!(cityFrame&&e.domain==="air")&&key2&&alpha2>.01){
     if(mirror2){ctx.save();ctx.translate(e.x*2,0);ctx.scale(-1,1);}
     drawPlane(ctx,key2,e.x,e.y,baseSize*trialMul*pseudoMul,0,false,true,alpha2);
     if(mirror2)ctx.restore();
@@ -27706,7 +27737,7 @@ function drawBoss(ctx,b) {
     }
   };
   if(mirror){ctx.save();ctx.translate(b.x*2,0);ctx.scale(-1,1);}
-  drawBossBody();
+  if(!cityFrame) drawBossBody();
   if(mirror)ctx.restore();
   if(b.shield>0){
     ctx.save();ctx.strokeStyle="rgba(79,163,232,.6)";ctx.lineWidth=2;
@@ -27755,7 +27786,7 @@ function updateHUD() {
   $("enemyHpBar").style.background=enemy.transport?(enemy.hp/Math.max(1,enemy.maxhp)<.3?"#ff5a5f":"#4fc3f7"):"#ff5a5f"; showLevelBrief();
   setText("aircraftHud",isStory()?("故事 · 灯塔协议 · 第"+storyLevel()+"章 · 芯片仓 "+basicChips()+" 枚"):isRogue()?"Rogue · "+aircraftName()+" · 已领卡 "+(G.rogue?.chosen||0)+" · 死亡重置，第1关重开":"金币 "+G.wallet.coins+" · "+aircraftName()+(G.wallet.pendingAircraft?" · 下一关："+aircraftName(G.wallet.pendingAircraft):"")+" · 专武不占栏位");
   setText("hudWave",progress.label);renderHudDifficulty();setText("hudProgressValue",Math.floor(progress.ratio*100+1e-8)+"%");
-  bar("hpBar",G.hp,playerMaxHp());$("hpBar").style.background=G.hp>30?"#4fc36a":"#ff5a5f";
+  bar("hpBar",G.hp,playerMaxHp());$("hpBar").style.background=G.hp>30?(cityFrame?"linear-gradient(90deg,#15b8b6,#79ffe1)":"#4fc36a"):"#ff5a5f";
   bar("arBar",G.armor,armorCap());bar("enemyHpBar",enemy.hp,enemy.maxhp);bar("enemyShieldBar",enemy.shield,enemy.maxShield);bar("progressBar",progress.ratio,1);
 }
 
@@ -27981,7 +28012,7 @@ function syncTouchUi(){
  if(show){
   const ready=G.ult>=CFG.ult.maxEnergy&&G.ultCd<=0&&!G.bossClear;
   $("touchBtnEmp").classList.toggle("notready",!ready);
-  $("touchBtnView").textContent=G.showcase3D?"3D":"2D";
+  $("touchBtnView").textContent=cityFrame?"45°":G.showcase3D?"30°":"2D";
  }
  const joy=$("touchJoyUi");
  if(joy&&joy.classList.contains("hide")===touchJoyActive())joy.classList.toggle("hide",!touchJoyActive());
@@ -41933,7 +41964,7 @@ function r153FillModeCards(mode, theme){
     cards.push({ on: TD_MENU_MODE === TD_MODE_RANDOM, ico:"◈", title:"随机模式", tag:"RANDOM", desc:"未知星域 · 99 波 · 随机航线", theme:(TD_STAGE_DEFS[(r153SelectedSector + 1) % 5] || TD_STAGE_DEFS[1]).theme, action:() => tdSetMenuMode(TD_MODE_RANDOM) });
     cards.push({ on: TD_MENU_MODE === TD_MODE_STAGE, ico:"▣", title:"关卡模式", tag:"STAGE", desc:"五张固定战场 · 既定航线", theme:(TD_STAGE_DEFS[TD_STAGE_INDEX] || TD_STAGE_DEFS[0]).theme, action:() => tdSetMenuMode(TD_MODE_STAGE) });
   } else {
-    cards.push({ on:true, ico:"✦", title:R153_MODES[mode].label, tag:R153_MODES[mode].en, desc:R153_MODES[mode].desc, theme:theme, action:() => r153PrimaryAction() });
+    cards.push({ on:true, ico:"✦", title:R153_MODES[mode].label, tag:R153_MODES[mode].en, desc:Skyline.eligible(mode)&&Skyline.enabled?"雾港夜航 · 45° 立体飞行":R153_MODES[mode].desc, theme:Skyline.eligible(mode)&&Skyline.enabled?"city":theme, action:() => r153PrimaryAction() });
     cards.push({ on:false, ico:"?", title:"作战说明", tag:"HELP", desc:"规则、操作与模式差异", theme:altTheme, action:() => r153OpenHelp("rules") });
   }
   cards.forEach((c, i) => {
@@ -42223,7 +42254,7 @@ function r153Sync(){
   const hint = $("r153ModeHint"); if (hint) hint.textContent = R153_MODES[mode].hint;
   const head = $("r153SectorHead"); if (head) head.textContent = mode === "tower" ? "战区档案" : (mode === "explore" ? "大关档案" : "装备档案");
   const shint = $("r153SectorHint"); if (shint) shint.textContent = mode === "tower" ? "五关固定战场 · 点击切换" : (mode === "explore" ? "通关逐张解锁 · 已解锁可自由切换" : "机体 / 主武器 / 支援装备 · 点击查看");
-  r153FillHero(mode, theme, heroTheme);
+  r153FillHero(mode, theme, heroTheme); Skyline.menu(mode);
   r153FillStatus(mode);
   r153FillModeCards(mode, theme);
   r153FillStageCards(mode);
