@@ -4,6 +4,8 @@
 
 ![45° 夜航战斗画面](docs/skyline-night.jpg)
 
+首页出击卡片和实战使用同一幅城市夜景。场景原画参考仓库内的 `imgMenuMapCity.webp` 生成，投射在具有高度差的道路、水面和近景网格上。飞行镜头固定俯角，沿有限航段移动。没有逐栋建模，也不提供自由绕城视角。战机、僚机和空中敌机由 Three.js 实时绘制，车灯沿立交桥移动。
+
 ## 试玩指南
 
 - 经典、开发者和 Rogue 默认进入夜航场景。Rogue 开局需先选装置。菜单左上角可切换原版。
@@ -25,6 +27,7 @@
 |---|---|
 | `index.html` | 游戏入口、关卡、战斗与存档逻辑 |
 | `assets-export/skyline.js` | 三维机体、夜景与渲染切换 |
+| `assets-export/skyline-plate.js` | 菜单和实战共用的城市原画，以内嵌 PNG 支持本地 WebGL 加载 |
 | `assets-export/skyline.css` | 主菜单和战斗仪表样式 |
 | `assets-export/` | 原有图片与 Three.js 等运行资源 |
 | `.nojekyll` | 让 GitHub Pages 不做 Jekyll 处理 |

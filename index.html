@@ -606,6 +606,7 @@
 <script src="assets-export/three.min.js"></script>
 <script src="assets-export/jungle-showcase3d.js"></script>
 <script src="assets-export/world4k.js"></script>
+<script src="assets-export/skyline-plate.js"></script>
 <script src="assets-export/skyline.js"></script>
 <link rel="stylesheet" href="assets-export/skyline.css">
 </head>
@@ -41973,7 +41974,7 @@ function r153FillModeCards(mode, theme){
     b.innerHTML = '<div class="r153-mode-title"><span class="r153-mode-ico">' + c.ico + '</span><span>' + r153Esc(c.title) + '</span><span class="r153-mode-tag">' + r153Esc(c.tag) + '</span></div><div class="r153-mode-desc">' + r153Esc(c.desc) + '</div><div class="r153-mode-art"><img id="r153ModeArt' + i + '" alt=""></div>';
     b.onclick = c.action;
     host.appendChild(b);
-    setTimeout(() => r153SetArt("r153ModeArt" + i, r153ThemeImage(c.theme)), 0);
+    setTimeout(() => r153SetArt("r153ModeArt" + i, i===0&&Skyline.eligible(mode)&&Skyline.enabled?window.skylinePlate:r153ThemeImage(c.theme)), 0);
   });
 }
 /* ===== r156 equipment archive data ===== */
