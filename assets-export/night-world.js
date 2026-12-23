@@ -288,9 +288,9 @@ window.buildNightWorld=function(T,environment){
   // Only the skyline beyond the playable district is a distant matte.
   const skyline=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
     transparent:true,depthTest:true,depthWrite:false,uniforms:{art:environment,pan:{value:0}},
-    vertexShader:`varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,.990,1.);}`,
+    vertexShader:`varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,.994,1.);}`,
     fragmentShader:`uniform sampler2D art;uniform float pan;varying vec2 st;
-      void main(){vec2 q=vec2(.5+(st.x-.5)*.926+pan,st.y);
+      void main(){vec2 q=vec2(.477+(st.x-.5)*.405+pan,1.-(1.-st.y)*.55);
         gl_FragColor=vec4(texture2D(art,q).rgb,smoothstep(.78,.954,st.y));}`
   }));
   skyline.frustumCulled=false;skyline.renderOrder=8;scene.add(skyline);
