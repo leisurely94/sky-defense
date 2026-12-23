@@ -1,0 +1,5582 @@
+[
+ {
+  "file": "imgOffroad.webp",
+  "origKB": 66.0,
+  "webpKB": 17.0,
+  "mime": "image/png",
+  "size": [
+   195,
+   256
+  ]
+ },
+ {
+  "file": "imgMech.webp",
+  "origKB": 61.6,
+  "webpKB": 20.0,
+  "mime": "image/png",
+  "size": [
+   226,
+   256
+  ]
+ },
+ {
+  "file": "imgMenuHeroJungle.webp",
+  "origKB": 134.2,
+  "webpKB": 134.2,
+  "mime": "image/webp",
+  "size": [
+   760,
+   900
+  ]
+ },
+ {
+  "file": "imgMenuHeroSea.webp",
+  "origKB": 126.8,
+  "webpKB": 126.8,
+  "mime": "image/webp",
+  "size": [
+   760,
+   900
+  ]
+ },
+ {
+  "file": "imgMenuHeroCity.webp",
+  "origKB": 113.0,
+  "webpKB": 113.0,
+  "mime": "image/webp",
+  "size": [
+   760,
+   900
+  ]
+ },
+ {
+  "file": "imgMenuHeroDesert.webp",
+  "origKB": 91.9,
+  "webpKB": 91.9,
+  "mime": "image/webp",
+  "size": [
+   760,
+   900
+  ]
+ },
+ {
+  "file": "imgMenuHeroSpace.webp",
+  "origKB": 97.9,
+  "webpKB": 97.9,
+  "mime": "image/webp",
+  "size": [
+   760,
+   900
+  ]
+ },
+ {
+  "file": "imgMenuMapJungle.webp",
+  "origKB": 4236.6,
+  "webpKB": 638.0,
+  "mime": "image/png",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "imgMenuMapSea.webp",
+  "origKB": 3936.7,
+  "webpKB": 509.3,
+  "mime": "image/png",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "imgMenuMapCity.webp",
+  "origKB": 3999.9,
+  "webpKB": 543.1,
+  "mime": "image/png",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "imgMenuMapDesert.webp",
+  "origKB": 3730.6,
+  "webpKB": 440.6,
+  "mime": "image/png",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "imgMenuMapSpace.webp",
+  "origKB": 3789.1,
+  "webpKB": 447.5,
+  "mime": "image/png",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "r158ExploreJungle.webp",
+  "origKB": 1887.0,
+  "webpKB": 1542.1,
+  "mime": "image/jpeg",
+  "size": [
+   3133,
+   1825
+  ]
+ },
+ {
+  "file": "r158TowerJungle.webp",
+  "origKB": 566.0,
+  "webpKB": 727.1,
+  "mime": "image/jpeg",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "r158FlightJungle.webp",
+  "origKB": 857.6,
+  "webpKB": 957.6,
+  "mime": "image/jpeg",
+  "size": [
+   960,
+   3840
+  ]
+ },
+ {
+  "file": "r158ExploreSea.webp",
+  "origKB": 1070.4,
+  "webpKB": 693.5,
+  "mime": "image/jpeg",
+  "size": [
+   3133,
+   1825
+  ]
+ },
+ {
+  "file": "r158TowerSea.webp",
+  "origKB": 443.0,
+  "webpKB": 513.8,
+  "mime": "image/jpeg",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "r158FlightSea.webp",
+  "origKB": 702.4,
+  "webpKB": 754.7,
+  "mime": "image/jpeg",
+  "size": [
+   960,
+   3840
+  ]
+ },
+ {
+  "file": "r158ExploreCity.webp",
+  "origKB": 1512.3,
+  "webpKB": 1091.0,
+  "mime": "image/jpeg",
+  "size": [
+   3133,
+   1825
+  ]
+ },
+ {
+  "file": "r158TowerCity.webp",
+  "origKB": 475.7,
+  "webpKB": 550.0,
+  "mime": "image/jpeg",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "r158FlightCity.webp",
+  "origKB": 785.3,
+  "webpKB": 847.2,
+  "mime": "image/jpeg",
+  "size": [
+   960,
+   3840
+  ]
+ },
+ {
+  "file": "r158ExploreDesert.webp",
+  "origKB": 1555.1,
+  "webpKB": 1173.5,
+  "mime": "image/jpeg",
+  "size": [
+   3133,
+   1825
+  ]
+ },
+ {
+  "file": "r158TowerDesert.webp",
+  "origKB": 440.8,
+  "webpKB": 517.4,
+  "mime": "image/jpeg",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "r158FlightDesert.webp",
+  "origKB": 753.4,
+  "webpKB": 824.9,
+  "mime": "image/jpeg",
+  "size": [
+   960,
+   3840
+  ]
+ },
+ {
+  "file": "r158ExploreSpace.webp",
+  "origKB": 837.4,
+  "webpKB": 474.8,
+  "mime": "image/jpeg",
+  "size": [
+   3133,
+   1825
+  ]
+ },
+ {
+  "file": "r158TowerSpace.webp",
+  "origKB": 544.1,
+  "webpKB": 641.7,
+  "mime": "image/jpeg",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "r158FlightSpace.webp",
+  "origKB": 715.4,
+  "webpKB": 746.5,
+  "mime": "image/jpeg",
+  "size": [
+   960,
+   3840
+  ]
+ },
+ {
+  "file": "r160FlightAJungle.webp",
+  "origKB": 752.2,
+  "webpKB": 764.6,
+  "mime": "image/jpeg",
+  "size": [
+   1152,
+   1728
+  ]
+ },
+ {
+  "file": "r160FlightBJungle.webp",
+  "origKB": 729.0,
+  "webpKB": 735.3,
+  "mime": "image/jpeg",
+  "size": [
+   1152,
+   1728
+  ]
+ },
+ {
+  "file": "r160FlightASea.webp",
+  "origKB": 517.2,
+  "webpKB": 467.6,
+  "mime": "image/jpeg",
+  "size": [
+   1152,
+   1728
+  ]
+ },
+ {
+  "file": "r160FlightBSea.webp",
+  "origKB": 598.3,
+  "webpKB": 560.2,
+  "mime": "image/jpeg",
+  "size": [
+   1152,
+   1728
+  ]
+ },
+ {
+  "file": "r160FlightACity.webp",
+  "origKB": 645.3,
+  "webpKB": 601.7,
+  "mime": "image/jpeg",
+  "size": [
+   1152,
+   1728
+  ]
+ },
+ {
+  "file": "r160FlightBCity.webp",
+  "origKB": 611.1,
+  "webpKB": 550.9,
+  "mime": "image/jpeg",
+  "size": [
+   1152,
+   1728
+  ]
+ },
+ {
+  "file": "r160FlightADesert.webp",
+  "origKB": 661.0,
+  "webpKB": 647.7,
+  "mime": "image/jpeg",
+  "size": [
+   1152,
+   1728
+  ]
+ },
+ {
+  "file": "r160FlightBDesert.webp",
+  "origKB": 645.8,
+  "webpKB": 616.5,
+  "mime": "image/jpeg",
+  "size": [
+   1152,
+   1728
+  ]
+ },
+ {
+  "file": "r160FlightASpace.webp",
+  "origKB": 555.6,
+  "webpKB": 502.7,
+  "mime": "image/jpeg",
+  "size": [
+   1152,
+   1728
+  ]
+ },
+ {
+  "file": "r160FlightBSpace.webp",
+  "origKB": 577.3,
+  "webpKB": 521.7,
+  "mime": "image/jpeg",
+  "size": [
+   1152,
+   1728
+  ]
+ },
+ {
+  "file": "storyImgPlayer.webp",
+  "origKB": 14.2,
+  "webpKB": 12.2,
+  "mime": "image/jpeg",
+  "size": [
+   256,
+   256
+  ]
+ },
+ {
+  "file": "storyImgInstructor.webp",
+  "origKB": 13.4,
+  "webpKB": 10.9,
+  "mime": "image/jpeg",
+  "size": [
+   256,
+   256
+  ]
+ },
+ {
+  "file": "imgBaseGreen1.webp",
+  "origKB": 68.5,
+  "webpKB": 68.5,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBaseGreen2.webp",
+  "origKB": 53.7,
+  "webpKB": 53.7,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBaseGreen3.webp",
+  "origKB": 68.0,
+  "webpKB": 68.0,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBaseBlue1.webp",
+  "origKB": 63.4,
+  "webpKB": 63.4,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBaseBlue2.webp",
+  "origKB": 64.7,
+  "webpKB": 64.7,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBaseBlue3.webp",
+  "origKB": 56.7,
+  "webpKB": 56.7,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBasePurple1.webp",
+  "origKB": 81.8,
+  "webpKB": 81.8,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBasePurple2.webp",
+  "origKB": 60.8,
+  "webpKB": 60.8,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBasePurple3.webp",
+  "origKB": 74.9,
+  "webpKB": 74.9,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBaseOrange1.webp",
+  "origKB": 64.9,
+  "webpKB": 64.9,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBaseOrange2.webp",
+  "origKB": 70.6,
+  "webpKB": 70.6,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBaseOrange3.webp",
+  "origKB": 72.4,
+  "webpKB": 72.4,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossShip1.webp",
+  "origKB": 43.1,
+  "webpKB": 43.1,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossShip2.webp",
+  "origKB": 54.3,
+  "webpKB": 54.3,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossShip3.webp",
+  "origKB": 38.4,
+  "webpKB": 38.4,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossShip4.webp",
+  "origKB": 51.7,
+  "webpKB": 51.7,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossShip5.webp",
+  "origKB": 56.1,
+  "webpKB": 56.1,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossShip6.webp",
+  "origKB": 27.9,
+  "webpKB": 27.9,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossStation1.webp",
+  "origKB": 81.6,
+  "webpKB": 81.6,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossStation2.webp",
+  "origKB": 41.1,
+  "webpKB": 41.1,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossStation3.webp",
+  "origKB": 86.7,
+  "webpKB": 86.7,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossStation4.webp",
+  "origKB": 41.9,
+  "webpKB": 41.9,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossStation5.webp",
+  "origKB": 77.1,
+  "webpKB": 77.1,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossStation6.webp",
+  "origKB": 69.2,
+  "webpKB": 69.2,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossLand1.webp",
+  "origKB": 46.0,
+  "webpKB": 46.0,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossLand2.webp",
+  "origKB": 46.5,
+  "webpKB": 46.5,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossLand3.webp",
+  "origKB": 51.3,
+  "webpKB": 51.3,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossLand4.webp",
+  "origKB": 42.9,
+  "webpKB": 42.9,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossLand5.webp",
+  "origKB": 55.3,
+  "webpKB": 55.3,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossLand6.webp",
+  "origKB": 46.0,
+  "webpKB": 46.0,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgExpSalvage.webp",
+  "origKB": 55.9,
+  "webpKB": 55.9,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgExpTransport.webp",
+  "origKB": 32.1,
+  "webpKB": 32.1,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgExpRiftAnchor.webp",
+  "origKB": 75.6,
+  "webpKB": 75.6,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgExpRiftCore.webp",
+  "origKB": 82.2,
+  "webpKB": 82.2,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgExpBlackBox.webp",
+  "origKB": 62.2,
+  "webpKB": 62.2,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgExpVault.webp",
+  "origKB": 70.7,
+  "webpKB": 70.7,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgExpHunter.webp",
+  "origKB": 57.6,
+  "webpKB": 57.6,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgExpSignalUnknown.webp",
+  "origKB": 52.9,
+  "webpKB": 52.9,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerBase.webp",
+  "origKB": 75.7,
+  "webpKB": 75.7,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerVulcan.webp",
+  "origKB": 33.1,
+  "webpKB": 33.1,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerAp.webp",
+  "origKB": 41.0,
+  "webpKB": 41.0,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerMissile.webp",
+  "origKB": 43.2,
+  "webpKB": 43.2,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerEmp.webp",
+  "origKB": 82.3,
+  "webpKB": 82.3,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerDrone.webp",
+  "origKB": 28.2,
+  "webpKB": 28.2,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerChrono.webp",
+  "origKB": 50.5,
+  "webpKB": 50.5,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerBall.webp",
+  "origKB": 55.0,
+  "webpKB": 55.0,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerRail.webp",
+  "origKB": 22.2,
+  "webpKB": 22.2,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerGuided.webp",
+  "origKB": 31.3,
+  "webpKB": 31.3,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "tdTowerCluster.webp",
+  "origKB": 38.6,
+  "webpKB": 38.6,
+  "mime": "image/webp",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgBossSea2.webp",
+  "origKB": 43.1,
+  "webpKB": 12.6,
+  "mime": "image/png",
+  "size": [
+   111,
+   256
+  ]
+ },
+ {
+  "file": "imgBossSea3.webp",
+  "origKB": 29.6,
+  "webpKB": 7.6,
+  "mime": "image/png",
+  "size": [
+   73,
+   256
+  ]
+ },
+ {
+  "file": "imgBossSea4.webp",
+  "origKB": 33.5,
+  "webpKB": 8.9,
+  "mime": "image/png",
+  "size": [
+   74,
+   256
+  ]
+ },
+ {
+  "file": "imgBossSea5.webp",
+  "origKB": 48.8,
+  "webpKB": 14.6,
+  "mime": "image/png",
+  "size": [
+   139,
+   256
+  ]
+ },
+ {
+  "file": "imgBossFortress.webp",
+  "origKB": 71.1,
+  "webpKB": 15.8,
+  "mime": "image/png",
+  "size": [
+   152,
+   256
+  ]
+ },
+ {
+  "file": "imgBombPickup.webp",
+  "origKB": 12.4,
+  "webpKB": 3.9,
+  "mime": "image/png",
+  "size": [
+   75,
+   128
+  ]
+ },
+ {
+  "file": "imgScout.webp",
+  "origKB": 44.4,
+  "webpKB": 10.2,
+  "mime": "image/png",
+  "size": [
+   183,
+   256
+  ]
+ },
+ {
+  "file": "imgRaider.webp",
+  "origKB": 57.0,
+  "webpKB": 14.8,
+  "mime": "image/png",
+  "size": [
+   199,
+   256
+  ]
+ },
+ {
+  "file": "imgCarrier.webp",
+  "origKB": 53.6,
+  "webpKB": 14.8,
+  "mime": "image/png",
+  "size": [
+   208,
+   256
+  ]
+ },
+ {
+  "file": "imgWraith.webp",
+  "origKB": 57.3,
+  "webpKB": 13.9,
+  "mime": "image/png",
+  "size": [
+   208,
+   256
+  ]
+ },
+ {
+  "file": "imgTitan.webp",
+  "origKB": 53.1,
+  "webpKB": 12.8,
+  "mime": "image/png",
+  "size": [
+   194,
+   256
+  ]
+ },
+ {
+  "file": "imgBossWraith.webp",
+  "origKB": 46.0,
+  "webpKB": 12.4,
+  "mime": "image/png",
+  "size": [
+   153,
+   256
+  ]
+ },
+ {
+  "file": "imgBossCarrier.webp",
+  "origKB": 38.7,
+  "webpKB": 13.4,
+  "mime": "image/png",
+  "size": [
+   105,
+   256
+  ]
+ },
+ {
+  "file": "imgBossTitan.webp",
+  "origKB": 66.5,
+  "webpKB": 15.0,
+  "mime": "image/png",
+  "size": [
+   133,
+   256
+  ]
+ },
+ {
+  "file": "imgTransportC130.webp",
+  "origKB": 55.9,
+  "webpKB": 13.1,
+  "mime": "image/png",
+  "size": [
+   320,
+   305
+  ]
+ },
+ {
+  "file": "imgAaGun.webp",
+  "origKB": 49.8,
+  "webpKB": 12.3,
+  "mime": "image/png",
+  "size": [
+   128,
+   256
+  ]
+ },
+ {
+  "file": "imgMissileSite.webp",
+  "origKB": 51.0,
+  "webpKB": 12.9,
+  "mime": "image/png",
+  "size": [
+   114,
+   256
+  ]
+ },
+ {
+  "file": "imgWarship.webp",
+  "origKB": 34.9,
+  "webpKB": 9.8,
+  "mime": "image/png",
+  "size": [
+   152,
+   320
+  ]
+ },
+ {
+  "file": "imgBossTank.webp",
+  "origKB": 116.4,
+  "webpKB": 25.9,
+  "mime": "image/png",
+  "size": [
+   239,
+   320
+  ]
+ },
+ {
+  "file": "imgBossSuperShip.webp",
+  "origKB": 38.4,
+  "webpKB": 11.4,
+  "mime": "image/png",
+  "size": [
+   86,
+   320
+  ]
+ },
+ {
+  "file": "imgJungle.webp",
+  "origKB": 4702.1,
+  "webpKB": 808.6,
+  "mime": "image/png",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "imgPseudoGround.webp",
+  "origKB": 735.8,
+  "webpKB": 1491.0,
+  "mime": "image/jpeg",
+  "size": [
+   2048,
+   2048
+  ]
+ },
+ {
+  "file": "imgSpace.webp",
+  "origKB": 4229.5,
+  "webpKB": 600.3,
+  "mime": "image/png",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "imgIslRound.webp",
+  "origKB": 423.7,
+  "webpKB": 83.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgIslElong.webp",
+  "origKB": 154.5,
+  "webpKB": 31.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   384
+  ]
+ },
+ {
+  "file": "imgIsletRock.webp",
+  "origKB": 91.6,
+  "webpKB": 20.5,
+  "mime": "image/png",
+  "size": [
+   256,
+   256
+  ]
+ },
+ {
+  "file": "imgObsAsteroidL.webp",
+  "origKB": 96.9,
+  "webpKB": 18.1,
+  "mime": "image/png",
+  "size": [
+   256,
+   256
+  ]
+ },
+ {
+  "file": "imgObsAsteroidS.webp",
+  "origKB": 34.2,
+  "webpKB": 6.9,
+  "mime": "image/png",
+  "size": [
+   160,
+   160
+  ]
+ },
+ {
+  "file": "imgObsMeteor.webp",
+  "origKB": 44.3,
+  "webpKB": 12.5,
+  "mime": "image/png",
+  "size": [
+   192,
+   320
+  ]
+ },
+ {
+  "file": "imgMecha_bomber3_frontP.webp",
+  "origKB": 166.9,
+  "webpKB": 28.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber4_frontP.webp",
+  "origKB": 182.7,
+  "webpKB": 33.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber_frontP.webp",
+  "origKB": 239.9,
+  "webpKB": 40.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone2_frontP.webp",
+  "origKB": 124.1,
+  "webpKB": 30.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone3_frontP.webp",
+  "origKB": 223.4,
+  "webpKB": 47.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone4_frontP.webp",
+  "origKB": 138.0,
+  "webpKB": 30.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite2_frontP.webp",
+  "origKB": 212.4,
+  "webpKB": 47.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite3_frontP.webp",
+  "origKB": 225.1,
+  "webpKB": 48.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite4_frontP.webp",
+  "origKB": 279.8,
+  "webpKB": 59.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter2_frontP.webp",
+  "origKB": 151.6,
+  "webpKB": 28.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter3_frontP.webp",
+  "origKB": 184.2,
+  "webpKB": 33.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter4_frontP.webp",
+  "origKB": 173.3,
+  "webpKB": 29.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_frontP.webp",
+  "origKB": 247.0,
+  "webpKB": 47.0,
+  "mime": "image/png",
+  "size": [
+   520,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship3_frontP.webp",
+  "origKB": 249.9,
+  "webpKB": 43.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship4_frontP.webp",
+  "origKB": 224.1,
+  "webpKB": 43.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship_frontP.webp",
+  "origKB": 331.1,
+  "webpKB": 60.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor2_frontP.webp",
+  "origKB": 173.8,
+  "webpKB": 32.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor3_frontP.webp",
+  "origKB": 140.3,
+  "webpKB": 23.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor4_frontP.webp",
+  "origKB": 159.8,
+  "webpKB": 27.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor_frontP.webp",
+  "origKB": 223.9,
+  "webpKB": 49.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider2_frontP.webp",
+  "origKB": 208.2,
+  "webpKB": 37.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider3_frontP.webp",
+  "origKB": 193.6,
+  "webpKB": 34.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider4_frontP.webp",
+  "origKB": 173.7,
+  "webpKB": 32.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider_frontP.webp",
+  "origKB": 173.6,
+  "webpKB": 33.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout2_frontP.webp",
+  "origKB": 187.1,
+  "webpKB": 32.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout3_frontP.webp",
+  "origKB": 157.1,
+  "webpKB": 29.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout4_frontP.webp",
+  "origKB": 184.9,
+  "webpKB": 32.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout_frontP.webp",
+  "origKB": 154.4,
+  "webpKB": 40.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth2_frontP.webp",
+  "origKB": 187.8,
+  "webpKB": 28.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth3_frontP.webp",
+  "origKB": 228.0,
+  "webpKB": 37.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth4_frontP.webp",
+  "origKB": 204.3,
+  "webpKB": 32.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth_frontP.webp",
+  "origKB": 225.3,
+  "webpKB": 33.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan2_frontP.webp",
+  "origKB": 266.9,
+  "webpKB": 49.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan3_frontP.webp",
+  "origKB": 263.1,
+  "webpKB": 49.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan4_frontP.webp",
+  "origKB": 289.8,
+  "webpKB": 52.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan_frontP.webp",
+  "origKB": 227.1,
+  "webpKB": 41.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_destroyer_baseP.webp",
+  "origKB": 764.1,
+  "webpKB": 157.5,
+  "mime": "image/png",
+  "size": [
+   871,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_hornet_baseP.webp",
+  "origKB": 340.8,
+  "webpKB": 71.7,
+  "mime": "image/png",
+  "size": [
+   500,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_megatron_baseP.webp",
+  "origKB": 281.1,
+  "webpKB": 67.5,
+  "mime": "image/png",
+  "size": [
+   436,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_xblaster_baseP.webp",
+  "origKB": 733.9,
+  "webpKB": 130.3,
+  "mime": "image/png",
+  "size": [
+   1032,
+   855
+  ]
+ },
+ {
+  "file": "imgMecha_wing_baseP.webp",
+  "origKB": 586.9,
+  "webpKB": 94.6,
+  "mime": "image/png",
+  "size": [
+   1024,
+   778
+  ]
+ },
+ {
+  "file": "imgMecha_player.webp",
+  "origKB": 207.4,
+  "webpKB": 45.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_wing.webp",
+  "origKB": 188.4,
+  "webpKB": 35.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_laserWing.webp",
+  "origKB": 188.6,
+  "webpKB": 41.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_wing_midL.webp",
+  "origKB": 234.7,
+  "webpKB": 39.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_wing_midR.webp",
+  "origKB": 233.3,
+  "webpKB": 39.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_wing_yawL.webp",
+  "origKB": 252.5,
+  "webpKB": 40.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_wing_yawR.webp",
+  "origKB": 252.1,
+  "webpKB": 42.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_laserWing_midL.webp",
+  "origKB": 222.0,
+  "webpKB": 44.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_laserWing_midR.webp",
+  "origKB": 220.2,
+  "webpKB": 44.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_laserWing_yawL.webp",
+  "origKB": 262.8,
+  "webpKB": 49.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_laserWing_yawR.webp",
+  "origKB": 262.2,
+  "webpKB": 51.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_destroyer.webp",
+  "origKB": 220.5,
+  "webpKB": 49.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_hornet.webp",
+  "origKB": 356.1,
+  "webpKB": 71.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_megatron.webp",
+  "origKB": 297.3,
+  "webpKB": 65.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_transportC130.webp",
+  "origKB": 278.3,
+  "webpKB": 58.8,
+  "mime": "image/png",
+  "size": [
+   531,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout.webp",
+  "origKB": 150.3,
+  "webpKB": 39.6,
+  "mime": "image/png",
+  "size": [
+   433,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter.webp",
+  "origKB": 174.9,
+  "webpKB": 33.7,
+  "mime": "image/png",
+  "size": [
+   448,
+   384
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor.webp",
+  "origKB": 885.1,
+  "webpKB": 177.2,
+  "mime": "image/png",
+  "size": [
+   1024,
+   1013
+  ]
+ },
+ {
+  "file": "imgMecha_raider.webp",
+  "origKB": 209.8,
+  "webpKB": 46.4,
+  "mime": "image/png",
+  "size": [
+   533,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship.webp",
+  "origKB": 1378.5,
+  "webpKB": 250.6,
+  "mime": "image/png",
+  "size": [
+   1024,
+   1020
+  ]
+ },
+ {
+  "file": "imgMecha_bomber.webp",
+  "origKB": 796.9,
+  "webpKB": 155.0,
+  "mime": "image/png",
+  "size": [
+   1024,
+   740
+  ]
+ },
+ {
+  "file": "imgMecha_carrier.webp",
+  "origKB": 1416.8,
+  "webpKB": 251.7,
+  "mime": "image/png",
+  "size": [
+   1024,
+   1022
+  ]
+ },
+ {
+  "file": "imgMecha_stealth.webp",
+  "origKB": 283.9,
+  "webpKB": 51.3,
+  "mime": "image/png",
+  "size": [
+   548,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan.webp",
+  "origKB": 1071.4,
+  "webpKB": 199.1,
+  "mime": "image/png",
+  "size": [
+   1024,
+   921
+  ]
+ },
+ {
+  "file": "imgMecha_aaGun.webp",
+  "origKB": 764.2,
+  "webpKB": 150.6,
+  "mime": "image/png",
+  "size": [
+   914,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_missileSite.webp",
+  "origKB": 1807.9,
+  "webpKB": 279.7,
+  "mime": "image/png",
+  "size": [
+   1024,
+   1016
+  ]
+ },
+ {
+  "file": "imgMecha_offroad.webp",
+  "origKB": 1353.9,
+  "webpKB": 225.3,
+  "mime": "image/png",
+  "size": [
+   787,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_mech.webp",
+  "origKB": 1192.4,
+  "webpKB": 226.8,
+  "mime": "image/png",
+  "size": [
+   938,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_tank.webp",
+  "origKB": 1347.9,
+  "webpKB": 240.8,
+  "mime": "image/png",
+  "size": [
+   742,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_warship.webp",
+  "origKB": 949.7,
+  "webpKB": 168.3,
+  "mime": "image/png",
+  "size": [
+   761,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_warship3.webp",
+  "origKB": 676.9,
+  "webpKB": 134.9,
+  "mime": "image/png",
+  "size": [
+   403,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_warship2.webp",
+  "origKB": 308.1,
+  "webpKB": 64.8,
+  "mime": "image/png",
+  "size": [
+   197,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_fortress.webp",
+  "origKB": 1701.0,
+  "webpKB": 280.1,
+  "mime": "image/png",
+  "size": [
+   1023,
+   1010
+  ]
+ },
+ {
+  "file": "imgMecha_xblaster.webp",
+  "origKB": 237.0,
+  "webpKB": 55.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossLand1.webp",
+  "origKB": 956.4,
+  "webpKB": 197.7,
+  "mime": "image/png",
+  "size": [
+   1024,
+   896
+  ]
+ },
+ {
+  "file": "imgMecha_bossLand2.webp",
+  "origKB": 1189.5,
+  "webpKB": 234.2,
+  "mime": "image/png",
+  "size": [
+   1024,
+   918
+  ]
+ },
+ {
+  "file": "imgMecha_bossLand3.webp",
+  "origKB": 1531.1,
+  "webpKB": 255.6,
+  "mime": "image/png",
+  "size": [
+   1007,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_bossLand4.webp",
+  "origKB": 1195.5,
+  "webpKB": 240.5,
+  "mime": "image/png",
+  "size": [
+   954,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_bossLand5.webp",
+  "origKB": 1854.5,
+  "webpKB": 277.3,
+  "mime": "image/png",
+  "size": [
+   1024,
+   1024
+  ]
+ },
+ {
+  "file": "imgMecha_bossLand6.webp",
+  "origKB": 1133.0,
+  "webpKB": 222.7,
+  "mime": "image/png",
+  "size": [
+   1024,
+   980
+  ]
+ },
+ {
+  "file": "imgMecha_bossShip1.webp",
+  "origKB": 239.8,
+  "webpKB": 58.2,
+  "mime": "image/png",
+  "size": [
+   322,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossShip2.webp",
+  "origKB": 362.8,
+  "webpKB": 75.2,
+  "mime": "image/png",
+  "size": [
+   443,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossShip3.webp",
+  "origKB": 553.2,
+  "webpKB": 112.1,
+  "mime": "image/png",
+  "size": [
+   572,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossShip4.webp",
+  "origKB": 352.3,
+  "webpKB": 73.4,
+  "mime": "image/png",
+  "size": [
+   421,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossShip5.webp",
+  "origKB": 454.4,
+  "webpKB": 91.1,
+  "mime": "image/png",
+  "size": [
+   518,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossShip6.webp",
+  "origKB": 318.8,
+  "webpKB": 73.5,
+  "mime": "image/png",
+  "size": [
+   493,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation1.webp",
+  "origKB": 375.2,
+  "webpKB": 91.4,
+  "mime": "image/png",
+  "size": [
+   518,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation2.webp",
+  "origKB": 355.4,
+  "webpKB": 73.9,
+  "mime": "image/png",
+  "size": [
+   640,
+   640
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation3.webp",
+  "origKB": 463.1,
+  "webpKB": 92.4,
+  "mime": "image/png",
+  "size": [
+   521,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation4.webp",
+  "origKB": 475.0,
+  "webpKB": 113.3,
+  "mime": "image/png",
+  "size": [
+   514,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation5.webp",
+  "origKB": 475.6,
+  "webpKB": 93.0,
+  "mime": "image/png",
+  "size": [
+   537,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation6.webp",
+  "origKB": 413.1,
+  "webpKB": 82.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMechaBoss.webp",
+  "origKB": 281.0,
+  "webpKB": 74.0,
+  "mime": "image/png",
+  "size": [
+   528,
+   512
+  ]
+ },
+ {
+  "file": "imgMechaGround.webp",
+  "origKB": 324.3,
+  "webpKB": 75.5,
+  "mime": "image/png",
+  "size": [
+   533,
+   512
+  ]
+ },
+ {
+  "file": "imgMechaInterceptor.webp",
+  "origKB": 118.0,
+  "webpKB": 30.6,
+  "mime": "image/png",
+  "size": [
+   420,
+   512
+  ]
+ },
+ {
+  "file": "imgMechaBomber.webp",
+  "origKB": 282.2,
+  "webpKB": 58.2,
+  "mime": "image/png",
+  "size": [
+   476,
+   512
+  ]
+ },
+ {
+  "file": "imgMechaCarrier.webp",
+  "origKB": 408.2,
+  "webpKB": 87.3,
+  "mime": "image/png",
+  "size": [
+   506,
+   512
+  ]
+ },
+ {
+  "file": "imgMechaPlayerHeavy.webp",
+  "origKB": 394.8,
+  "webpKB": 81.9,
+  "mime": "image/png",
+  "size": [
+   524,
+   512
+  ]
+ },
+ {
+  "file": "imgMechaPlayer.webp",
+  "origKB": 234.8,
+  "webpKB": 55.1,
+  "mime": "image/png",
+  "size": [
+   473,
+   512
+  ]
+ },
+ {
+  "file": "imgMechaEnemy.webp",
+  "origKB": 324.8,
+  "webpKB": 68.7,
+  "mime": "image/png",
+  "size": [
+   486,
+   512
+  ]
+ },
+ {
+  "file": "imgMechaHeavy.webp",
+  "origKB": 425.7,
+  "webpKB": 85.2,
+  "mime": "image/png",
+  "size": [
+   545,
+   512
+  ]
+ },
+ {
+  "file": "imgPlayer.webp",
+  "origKB": 49.1,
+  "webpKB": 14.0,
+  "mime": "image/png",
+  "size": [
+   216,
+   256
+  ]
+ },
+ {
+  "file": "imgMegatron.webp",
+  "origKB": 30.4,
+  "webpKB": 7.9,
+  "mime": "image/png",
+  "size": [
+   256,
+   256
+  ]
+ },
+ {
+  "file": "imgHornet.webp",
+  "origKB": 28.5,
+  "webpKB": 8.8,
+  "mime": "image/png",
+  "size": [
+   256,
+   256
+  ]
+ },
+ {
+  "file": "imgDestroyer.webp",
+  "origKB": 49.1,
+  "webpKB": 11.8,
+  "mime": "image/png",
+  "size": [
+   256,
+   256
+  ]
+ },
+ {
+  "file": "imgWing.webp",
+  "origKB": 42.2,
+  "webpKB": 13.5,
+  "mime": "image/png",
+  "size": [
+   191,
+   256
+  ]
+ },
+ {
+  "file": "imgDrone.webp",
+  "origKB": 52.6,
+  "webpKB": 13.8,
+  "mime": "image/png",
+  "size": [
+   242,
+   256
+  ]
+ },
+ {
+  "file": "imgFighter.webp",
+  "origKB": 36.1,
+  "webpKB": 11.5,
+  "mime": "image/png",
+  "size": [
+   188,
+   256
+  ]
+ },
+ {
+  "file": "imgGunship.webp",
+  "origKB": 52.3,
+  "webpKB": 16.1,
+  "mime": "image/png",
+  "size": [
+   256,
+   248
+  ]
+ },
+ {
+  "file": "imgElite.webp",
+  "origKB": 50.2,
+  "webpKB": 14.8,
+  "mime": "image/png",
+  "size": [
+   211,
+   256
+  ]
+ },
+ {
+  "file": "imgBoss.webp",
+  "origKB": 45.1,
+  "webpKB": 14.5,
+  "mime": "image/png",
+  "size": [
+   256,
+   203
+  ]
+ },
+ {
+  "file": "imgLand.webp",
+  "origKB": 2698.5,
+  "webpKB": 2807.1,
+  "mime": "image/jpeg",
+  "size": [
+   2364,
+   3152
+  ]
+ },
+ {
+  "file": "imgSea.webp",
+  "origKB": 4055.9,
+  "webpKB": 548.4,
+  "mime": "image/png",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "imgDesert.webp",
+  "origKB": 4275.1,
+  "webpKB": 618.9,
+  "mime": "image/png",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "imgSnow.webp",
+  "origKB": 2467.0,
+  "webpKB": 2397.8,
+  "mime": "image/jpeg",
+  "size": [
+   2364,
+   3152
+  ]
+ },
+ {
+  "file": "imgCity.webp",
+  "origKB": 4412.4,
+  "webpKB": 656.2,
+  "mime": "image/png",
+  "size": [
+   1942,
+   1214
+  ]
+ },
+ {
+  "file": "imgInterceptor.webp",
+  "origKB": 52.5,
+  "webpKB": 15.1,
+  "mime": "image/png",
+  "size": [
+   209,
+   256
+  ]
+ },
+ {
+  "file": "imgBomber.webp",
+  "origKB": 42.9,
+  "webpKB": 13.1,
+  "mime": "image/png",
+  "size": [
+   256,
+   231
+  ]
+ },
+ {
+  "file": "imgStealth.webp",
+  "origKB": 54.0,
+  "webpKB": 13.0,
+  "mime": "image/png",
+  "size": [
+   225,
+   256
+  ]
+ },
+ {
+  "file": "imgLaserWing.webp",
+  "origKB": 43.2,
+  "webpKB": 13.7,
+  "mime": "image/png",
+  "size": [
+   192,
+   256
+  ]
+ },
+ {
+  "file": "imgBossTwin.webp",
+  "origKB": 60.8,
+  "webpKB": 21.6,
+  "mime": "image/png",
+  "size": [
+   256,
+   240
+  ]
+ },
+ {
+  "file": "imgBossSand.webp",
+  "origKB": 63.2,
+  "webpKB": 17.5,
+  "mime": "image/png",
+  "size": [
+   256,
+   252
+  ]
+ },
+ {
+  "file": "imgBossDelta.webp",
+  "origKB": 68.4,
+  "webpKB": 17.0,
+  "mime": "image/png",
+  "size": [
+   256,
+   248
+  ]
+ },
+ {
+  "file": "imgBossHeavy.webp",
+  "origKB": 63.5,
+  "webpKB": 18.1,
+  "mime": "image/png",
+  "size": [
+   254,
+   256
+  ]
+ },
+ {
+  "file": "img.webp",
+  "origKB": 9.5,
+  "webpKB": 2.8,
+  "mime": "image/png",
+  "size": [
+   64,
+   64
+  ]
+ },
+ {
+  "file": "img_1.webp",
+  "origKB": 9.7,
+  "webpKB": 2.7,
+  "mime": "image/png",
+  "size": [
+   64,
+   64
+  ]
+ },
+ {
+  "file": "img_2.webp",
+  "origKB": 10.1,
+  "webpKB": 2.9,
+  "mime": "image/png",
+  "size": [
+   64,
+   64
+  ]
+ },
+ {
+  "file": "img_3.webp",
+  "origKB": 9.6,
+  "webpKB": 2.8,
+  "mime": "image/png",
+  "size": [
+   64,
+   64
+  ]
+ },
+ {
+  "file": "img_4.webp",
+  "origKB": 32.1,
+  "webpKB": 17.4,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_5.webp",
+  "origKB": 35.4,
+  "webpKB": 19.9,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_6.webp",
+  "origKB": 29.8,
+  "webpKB": 17.0,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_7.webp",
+  "origKB": 27.6,
+  "webpKB": 14.3,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_8.webp",
+  "origKB": 28.4,
+  "webpKB": 15.1,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_9.webp",
+  "origKB": 30.9,
+  "webpKB": 16.4,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_10.webp",
+  "origKB": 53.6,
+  "webpKB": 40.5,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_11.webp",
+  "origKB": 59.1,
+  "webpKB": 46.1,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_12.webp",
+  "origKB": 45.5,
+  "webpKB": 33.5,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_13.webp",
+  "origKB": 46.5,
+  "webpKB": 34.2,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_14.webp",
+  "origKB": 59.3,
+  "webpKB": 46.2,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_15.webp",
+  "origKB": 57.0,
+  "webpKB": 44.5,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_16.webp",
+  "origKB": 42.3,
+  "webpKB": 29.4,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_17.webp",
+  "origKB": 63.0,
+  "webpKB": 50.4,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_18.webp",
+  "origKB": 68.6,
+  "webpKB": 56.0,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_19.webp",
+  "origKB": 67.1,
+  "webpKB": 54.6,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_20.webp",
+  "origKB": 65.7,
+  "webpKB": 51.2,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_21.webp",
+  "origKB": 68.4,
+  "webpKB": 55.4,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_22.webp",
+  "origKB": 58.4,
+  "webpKB": 46.3,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_23.webp",
+  "origKB": 37.5,
+  "webpKB": 26.3,
+  "mime": "image/jpeg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ {
+  "file": "img_24.webp",
+  "origKB": 610.9,
+  "webpKB": 706.3,
+  "mime": "image/jpeg",
+  "size": [
+   900,
+   3330
+  ]
+ },
+ {
+  "file": "img_25.webp",
+  "origKB": 614.5,
+  "webpKB": 704.8,
+  "mime": "image/jpeg",
+  "size": [
+   900,
+   3330
+  ]
+ },
+ {
+  "file": "img_26.webp",
+  "origKB": 576.9,
+  "webpKB": 620.7,
+  "mime": "image/jpeg",
+  "size": [
+   900,
+   3330
+  ]
+ },
+ {
+  "file": "img_27.webp",
+  "origKB": 506.0,
+  "webpKB": 538.5,
+  "mime": "image/jpeg",
+  "size": [
+   900,
+   3330
+  ]
+ },
+ {
+  "file": "img_28.webp",
+  "origKB": 558.5,
+  "webpKB": 598.8,
+  "mime": "image/jpeg",
+  "size": [
+   900,
+   3330
+  ]
+ },
+ {
+  "file": "imgMecha_player_yawL.webp",
+  "origKB": 241.2,
+  "webpKB": 44.4,
+  "mime": "image/png",
+  "size": [
+   640,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_player_yawR.webp",
+  "origKB": 243.0,
+  "webpKB": 42.9,
+  "mime": "image/png",
+  "size": [
+   640,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_player_pitchDn.webp",
+  "origKB": 229.3,
+  "webpKB": 42.7,
+  "mime": "image/png",
+  "size": [
+   640,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_player_pitchUp.webp",
+  "origKB": 271.5,
+  "webpKB": 51.6,
+  "mime": "image/png",
+  "size": [
+   640,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_yawL.webp",
+  "origKB": 805.5,
+  "webpKB": 106.6,
+  "mime": "image/png",
+  "size": [
+   1486,
+   713
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_yawR.webp",
+  "origKB": 802.9,
+  "webpKB": 105.2,
+  "mime": "image/png",
+  "size": [
+   1486,
+   713
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_pitchDn.webp",
+  "origKB": 120.8,
+  "webpKB": 22.0,
+  "mime": "image/png",
+  "size": [
+   380,
+   384
+  ]
+ },
+ {
+  "file": "imgMecha_player_A.webp",
+  "origKB": 254.4,
+  "webpKB": 65.4,
+  "mime": "image/png",
+  "size": [
+   517,
+   632
+  ]
+ },
+ {
+  "file": "imgMecha_player_yawL_L.webp",
+  "origKB": 262.1,
+  "webpKB": 55.0,
+  "mime": "image/png",
+  "size": [
+   640,
+   632
+  ]
+ },
+ {
+  "file": "imgMecha_player_yawR_R.webp",
+  "origKB": 261.0,
+  "webpKB": 54.0,
+  "mime": "image/png",
+  "size": [
+   640,
+   632
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_L.webp",
+  "origKB": 174.7,
+  "webpKB": 33.3,
+  "mime": "image/png",
+  "size": [
+   448,
+   384
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_R.webp",
+  "origKB": 174.5,
+  "webpKB": 33.2,
+  "mime": "image/png",
+  "size": [
+   448,
+   384
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation2_L.webp",
+  "origKB": 359.5,
+  "webpKB": 74.4,
+  "mime": "image/png",
+  "size": [
+   640,
+   640
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation2_R.webp",
+  "origKB": 360.7,
+  "webpKB": 75.6,
+  "mime": "image/png",
+  "size": [
+   640,
+   640
+  ]
+ },
+ {
+  "file": "imgMecha_bomber_34A.webp",
+  "origKB": 261.5,
+  "webpKB": 50.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   501
+  ]
+ },
+ {
+  "file": "imgMecha_bomber_34L.webp",
+  "origKB": 264.5,
+  "webpKB": 51.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   501
+  ]
+ },
+ {
+  "file": "imgMecha_bomber_34R.webp",
+  "origKB": 272.7,
+  "webpKB": 50.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   501
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation1_34A.webp",
+  "origKB": 280.5,
+  "webpKB": 67.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   362
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation1_34L.webp",
+  "origKB": 283.8,
+  "webpKB": 68.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   362
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation1_34R.webp",
+  "origKB": 285.2,
+  "webpKB": 68.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   362
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation3_34A.webp",
+  "origKB": 421.9,
+  "webpKB": 86.9,
+  "mime": "image/png",
+  "size": [
+   510,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation3_34L.webp",
+  "origKB": 425.2,
+  "webpKB": 87.7,
+  "mime": "image/png",
+  "size": [
+   510,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation3_34R.webp",
+  "origKB": 425.9,
+  "webpKB": 87.7,
+  "mime": "image/png",
+  "size": [
+   510,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_destroyer_34A.webp",
+  "origKB": 233.9,
+  "webpKB": 56.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   452
+  ]
+ },
+ {
+  "file": "imgMecha_destroyer_34L.webp",
+  "origKB": 235.3,
+  "webpKB": 56.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   452
+  ]
+ },
+ {
+  "file": "imgMecha_destroyer_34R.webp",
+  "origKB": 231.5,
+  "webpKB": 56.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   452
+  ]
+ },
+ {
+  "file": "imgMecha_gunship_34A.webp",
+  "origKB": 337.7,
+  "webpKB": 69.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship_34L.webp",
+  "origKB": 340.2,
+  "webpKB": 70.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship_34R.webp",
+  "origKB": 348.5,
+  "webpKB": 69.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_hornet_34A.webp",
+  "origKB": 299.1,
+  "webpKB": 61.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   447
+  ]
+ },
+ {
+  "file": "imgMecha_hornet_34L.webp",
+  "origKB": 299.6,
+  "webpKB": 60.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   447
+  ]
+ },
+ {
+  "file": "imgMecha_hornet_34R.webp",
+  "origKB": 301.4,
+  "webpKB": 61.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   447
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor_34A.webp",
+  "origKB": 228.4,
+  "webpKB": 53.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   506
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor_34L.webp",
+  "origKB": 238.5,
+  "webpKB": 48.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor_34R.webp",
+  "origKB": 239.7,
+  "webpKB": 46.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_megatron_34A.webp",
+  "origKB": 277.3,
+  "webpKB": 64.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_megatron_34L.webp",
+  "origKB": 266.7,
+  "webpKB": 63.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_megatron_34R.webp",
+  "origKB": 278.5,
+  "webpKB": 65.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout_34A.webp",
+  "origKB": 169.4,
+  "webpKB": 42.1,
+  "mime": "image/png",
+  "size": [
+   460,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout_34L.webp",
+  "origKB": 168.6,
+  "webpKB": 42.5,
+  "mime": "image/png",
+  "size": [
+   460,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout_34R.webp",
+  "origKB": 174.8,
+  "webpKB": 41.2,
+  "mime": "image/png",
+  "size": [
+   460,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_xblaster_34A.webp",
+  "origKB": 232.9,
+  "webpKB": 56.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   426
+  ]
+ },
+ {
+  "file": "imgMecha_xblaster_34L.webp",
+  "origKB": 233.5,
+  "webpKB": 56.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   426
+  ]
+ },
+ {
+  "file": "imgMecha_xblaster_34R.webp",
+  "origKB": 232.2,
+  "webpKB": 56.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   426
+  ]
+ },
+ {
+  "file": "imgMecha_player_rearC.webp",
+  "origKB": 242.7,
+  "webpKB": 55.9,
+  "mime": "image/png",
+  "size": [
+   536,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_player_rearS.webp",
+  "origKB": 197.0,
+  "webpKB": 46.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   405
+  ]
+ },
+ {
+  "file": "imgMecha_destroyer_rearC.webp",
+  "origKB": 280.6,
+  "webpKB": 58.4,
+  "mime": "image/png",
+  "size": [
+   596,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_destroyer_rearS.webp",
+  "origKB": 251.3,
+  "webpKB": 61.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   409
+  ]
+ },
+ {
+  "file": "imgMecha_hornet_rearC.webp",
+  "origKB": 393.7,
+  "webpKB": 71.7,
+  "mime": "image/png",
+  "size": [
+   582,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_hornet_rearS.webp",
+  "origKB": 356.2,
+  "webpKB": 75.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   453
+  ]
+ },
+ {
+  "file": "imgMecha_megatron_rearC.webp",
+  "origKB": 284.8,
+  "webpKB": 63.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_megatron_rearS.webp",
+  "origKB": 272.9,
+  "webpKB": 63.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   474
+  ]
+ },
+ {
+  "file": "imgMecha_xblaster_rearC.webp",
+  "origKB": 279.5,
+  "webpKB": 59.5,
+  "mime": "image/png",
+  "size": [
+   617,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_xblaster_rearS.webp",
+  "origKB": 232.2,
+  "webpKB": 55.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   442
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_frontC.webp",
+  "origKB": 204.3,
+  "webpKB": 37.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_34L.webp",
+  "origKB": 215.9,
+  "webpKB": 38.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_34R.webp",
+  "origKB": 216.8,
+  "webpKB": 37.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider_frontC.webp",
+  "origKB": 158.1,
+  "webpKB": 33.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider_34L.webp",
+  "origKB": 187.5,
+  "webpKB": 34.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider_34R.webp",
+  "origKB": 188.7,
+  "webpKB": 33.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider_midL.webp",
+  "origKB": 183.1,
+  "webpKB": 34.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider_midR.webp",
+  "origKB": 184.7,
+  "webpKB": 33.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth_frontC.webp",
+  "origKB": 162.6,
+  "webpKB": 28.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth_34L.webp",
+  "origKB": 223.5,
+  "webpKB": 33.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth_34R.webp",
+  "origKB": 225.8,
+  "webpKB": 32.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth_midL.webp",
+  "origKB": 207.0,
+  "webpKB": 29.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth_midR.webp",
+  "origKB": 209.0,
+  "webpKB": 28.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan_frontC.webp",
+  "origKB": 222.3,
+  "webpKB": 44.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan_34L.webp",
+  "origKB": 248.0,
+  "webpKB": 45.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan_34R.webp",
+  "origKB": 248.0,
+  "webpKB": 44.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan_midL.webp",
+  "origKB": 266.4,
+  "webpKB": 46.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan_midR.webp",
+  "origKB": 269.5,
+  "webpKB": 44.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout_frontC.webp",
+  "origKB": 163.7,
+  "webpKB": 36.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor_frontC.webp",
+  "origKB": 230.2,
+  "webpKB": 49.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber_frontC.webp",
+  "origKB": 244.2,
+  "webpKB": 47.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship_frontC.webp",
+  "origKB": 266.5,
+  "webpKB": 53.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_midL.webp",
+  "origKB": 212.6,
+  "webpKB": 37.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_midR.webp",
+  "origKB": 215.7,
+  "webpKB": 36.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_player_rearM.webp",
+  "origKB": 281.2,
+  "webpKB": 55.5,
+  "mime": "image/png",
+  "size": [
+   525,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_destroyer_rearM.webp",
+  "origKB": 296.9,
+  "webpKB": 59.1,
+  "mime": "image/png",
+  "size": [
+   627,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_hornet_rearM.webp",
+  "origKB": 422.6,
+  "webpKB": 71.8,
+  "mime": "image/png",
+  "size": [
+   571,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_megatron_rearM.webp",
+  "origKB": 296.6,
+  "webpKB": 59.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_xblaster_rearM.webp",
+  "origKB": 281.7,
+  "webpKB": 56.4,
+  "mime": "image/png",
+  "size": [
+   581,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter_frontS.webp",
+  "origKB": 205.4,
+  "webpKB": 40.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_player_rearM10.webp",
+  "origKB": 256.1,
+  "webpKB": 54.6,
+  "mime": "image/png",
+  "size": [
+   516,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_player_rearM30.webp",
+  "origKB": 281.0,
+  "webpKB": 53.2,
+  "mime": "image/png",
+  "size": [
+   647,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_destroyer_rearM30.webp",
+  "origKB": 370.8,
+  "webpKB": 72.4,
+  "mime": "image/png",
+  "size": [
+   643,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_hornet_rearM10.webp",
+  "origKB": 419.4,
+  "webpKB": 77.7,
+  "mime": "image/png",
+  "size": [
+   582,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_hornet_rearM30.webp",
+  "origKB": 340.9,
+  "webpKB": 59.7,
+  "mime": "image/png",
+  "size": [
+   528,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_megatron_rearM10.webp",
+  "origKB": 280.9,
+  "webpKB": 59.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_megatron_rearM30.webp",
+  "origKB": 314.7,
+  "webpKB": 62.0,
+  "mime": "image/png",
+  "size": [
+   557,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_xblaster_rearM10.webp",
+  "origKB": 241.5,
+  "webpKB": 49.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_xblaster_rearM30.webp",
+  "origKB": 299.6,
+  "webpKB": 57.7,
+  "mime": "image/png",
+  "size": [
+   596,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bosstree_bossA.webp",
+  "origKB": 383.9,
+  "webpKB": 82.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossreef_bossA.webp",
+  "origKB": 385.6,
+  "webpKB": 78.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossvine_bossA.webp",
+  "origKB": 404.4,
+  "webpKB": 87.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout_midL.webp",
+  "origKB": 148.8,
+  "webpKB": 31.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout_midR.webp",
+  "origKB": 149.1,
+  "webpKB": 31.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossspire_bossA.webp",
+  "origKB": 183.4,
+  "webpKB": 40.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor_midL.webp",
+  "origKB": 201.8,
+  "webpKB": 40.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor_midR.webp",
+  "origKB": 204.5,
+  "webpKB": 39.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossblock_bossA.webp",
+  "origKB": 342.8,
+  "webpKB": 66.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber_midL.webp",
+  "origKB": 221.9,
+  "webpKB": 38.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber_midR.webp",
+  "origKB": 224.1,
+  "webpKB": 37.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossobelisk_bossA.webp",
+  "origKB": 294.2,
+  "webpKB": 57.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship_midL.webp",
+  "origKB": 259.8,
+  "webpKB": 47.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship_midR.webp",
+  "origKB": 262.8,
+  "webpKB": 46.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossvoid_bossA.webp",
+  "origKB": 293.1,
+  "webpKB": 53.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossstorm_bossA.webp",
+  "origKB": 311.5,
+  "webpKB": 57.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bosszephyr_bossA.webp",
+  "origKB": 251.9,
+  "webpKB": 51.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossmirage_bossA.webp",
+  "origKB": 270.3,
+  "webpKB": 50.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossorbit_bossA.webp",
+  "origKB": 252.8,
+  "webpKB": 53.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossmeteor_bossA.webp",
+  "origKB": 290.6,
+  "webpKB": 61.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "bgR180Sea.webp",
+  "origKB": 441.6,
+  "webpKB": 843.5,
+  "mime": "image/jpeg",
+  "size": [
+   2048,
+   2048
+  ]
+ },
+ {
+  "file": "bgR180City.webp",
+  "origKB": 463.3,
+  "webpKB": 864.7,
+  "mime": "image/jpeg",
+  "size": [
+   2048,
+   2048
+  ]
+ },
+ {
+  "file": "bgR180Desert.webp",
+  "origKB": 562.8,
+  "webpKB": 1098.6,
+  "mime": "image/jpeg",
+  "size": [
+   2048,
+   2048
+  ]
+ },
+ {
+  "file": "bgR180Space.webp",
+  "origKB": 446.2,
+  "webpKB": 814.1,
+  "mime": "image/jpeg",
+  "size": [
+   2048,
+   2048
+  ]
+ },
+ {
+  "file": "imgMecha_bossBastion.webp",
+  "origKB": 383.5,
+  "webpKB": 67.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossWedge.webp",
+  "origKB": 196.0,
+  "webpKB": 38.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossTruss.webp",
+  "origKB": 267.7,
+  "webpKB": 65.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossHive.webp",
+  "origKB": 376.6,
+  "webpKB": 68.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossTwin.webp",
+  "origKB": 332.7,
+  "webpKB": 67.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossBastionC.webp",
+  "origKB": 315.1,
+  "webpKB": 57.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossWedgeC.webp",
+  "origKB": 183.0,
+  "webpKB": 36.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossTrussC.webp",
+  "origKB": 254.6,
+  "webpKB": 55.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossHiveC.webp",
+  "origKB": 343.1,
+  "webpKB": 60.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossTwinC.webp",
+  "origKB": 253.9,
+  "webpKB": 49.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossVessel1.webp",
+  "origKB": 329.1,
+  "webpKB": 56.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossVessel2.webp",
+  "origKB": 257.5,
+  "webpKB": 52.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossVessel3.webp",
+  "origKB": 209.8,
+  "webpKB": 39.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossVessel4.webp",
+  "origKB": 213.7,
+  "webpKB": 38.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation7.webp",
+  "origKB": 378.0,
+  "webpKB": 83.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation8.webp",
+  "origKB": 377.3,
+  "webpKB": 83.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossLand4_L.webp",
+  "origKB": 301.2,
+  "webpKB": 57.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossLand4_R.webp",
+  "origKB": 301.3,
+  "webpKB": 56.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossVessel3_L.webp",
+  "origKB": 256.4,
+  "webpKB": 44.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossVessel3_R.webp",
+  "origKB": 259.0,
+  "webpKB": 44.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossStation6_A.webp",
+  "origKB": 356.9,
+  "webpKB": 64.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossVessel1_A.webp",
+  "origKB": 316.0,
+  "webpKB": 54.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossVessel2_A.webp",
+  "origKB": 238.5,
+  "webpKB": 47.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossVessel4_A.webp",
+  "origKB": 201.4,
+  "webpKB": 35.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossmeteor_bossA_A.webp",
+  "origKB": 311.0,
+  "webpKB": 60.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossmirage_bossA_A.webp",
+  "origKB": 211.7,
+  "webpKB": 40.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossstorm_bossA_A.webp",
+  "origKB": 339.2,
+  "webpKB": 58.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bosszephyr_bossA_A.webp",
+  "origKB": 254.6,
+  "webpKB": 52.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossTwinC_A.webp",
+  "origKB": 341.1,
+  "webpKB": 64.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bossWedgeC_A.webp",
+  "origKB": 304.8,
+  "webpKB": 55.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone2_frontC.webp",
+  "origKB": 123.0,
+  "webpKB": 29.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone2_34L.webp",
+  "origKB": 160.9,
+  "webpKB": 36.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone2_34R.webp",
+  "origKB": 161.1,
+  "webpKB": 36.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone2_midL.webp",
+  "origKB": 143.6,
+  "webpKB": 33.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone2_midR.webp",
+  "origKB": 143.4,
+  "webpKB": 33.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout2_frontC.webp",
+  "origKB": 192.5,
+  "webpKB": 34.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout2_34L.webp",
+  "origKB": 175.8,
+  "webpKB": 30.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout2_34R.webp",
+  "origKB": 175.6,
+  "webpKB": 29.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout2_midL.webp",
+  "origKB": 170.8,
+  "webpKB": 27.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout2_midR.webp",
+  "origKB": 171.0,
+  "webpKB": 27.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter2_frontC.webp",
+  "origKB": 163.5,
+  "webpKB": 31.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter2_34L.webp",
+  "origKB": 217.9,
+  "webpKB": 38.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter2_34R.webp",
+  "origKB": 217.7,
+  "webpKB": 38.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter2_midL.webp",
+  "origKB": 172.6,
+  "webpKB": 29.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter2_midR.webp",
+  "origKB": 173.2,
+  "webpKB": 29.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor2_frontC.webp",
+  "origKB": 174.0,
+  "webpKB": 34.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor2_34L.webp",
+  "origKB": 258.6,
+  "webpKB": 45.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor2_34R.webp",
+  "origKB": 258.1,
+  "webpKB": 44.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor2_midL.webp",
+  "origKB": 173.5,
+  "webpKB": 32.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor2_midR.webp",
+  "origKB": 174.5,
+  "webpKB": 30.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider2_frontC.webp",
+  "origKB": 211.6,
+  "webpKB": 39.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider2_34L.webp",
+  "origKB": 244.6,
+  "webpKB": 42.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider2_34R.webp",
+  "origKB": 244.7,
+  "webpKB": 41.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider2_midL.webp",
+  "origKB": 204.0,
+  "webpKB": 34.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider2_midR.webp",
+  "origKB": 204.7,
+  "webpKB": 33.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite2_frontC.webp",
+  "origKB": 211.4,
+  "webpKB": 48.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite2_34L.webp",
+  "origKB": 204.9,
+  "webpKB": 43.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite2_34R.webp",
+  "origKB": 205.4,
+  "webpKB": 42.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite2_midL.webp",
+  "origKB": 234.0,
+  "webpKB": 48.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite2_midR.webp",
+  "origKB": 235.4,
+  "webpKB": 48.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth2_frontC.webp",
+  "origKB": 175.5,
+  "webpKB": 28.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth2_34L.webp",
+  "origKB": 233.7,
+  "webpKB": 39.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth2_34R.webp",
+  "origKB": 233.6,
+  "webpKB": 38.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth2_midL.webp",
+  "origKB": 183.0,
+  "webpKB": 26.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth2_midR.webp",
+  "origKB": 185.4,
+  "webpKB": 25.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan2_frontC.webp",
+  "origKB": 213.6,
+  "webpKB": 41.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan2_34L.webp",
+  "origKB": 279.3,
+  "webpKB": 51.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan2_34R.webp",
+  "origKB": 279.4,
+  "webpKB": 50.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan2_midL.webp",
+  "origKB": 274.2,
+  "webpKB": 47.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan2_midR.webp",
+  "origKB": 276.3,
+  "webpKB": 45.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone3_frontC.webp",
+  "origKB": 188.8,
+  "webpKB": 40.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone3_34L.webp",
+  "origKB": 192.0,
+  "webpKB": 38.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone3_34R.webp",
+  "origKB": 192.6,
+  "webpKB": 37.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone3_midL.webp",
+  "origKB": 192.9,
+  "webpKB": 39.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone3_midR.webp",
+  "origKB": 193.3,
+  "webpKB": 39.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout3_frontC.webp",
+  "origKB": 166.3,
+  "webpKB": 32.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout3_34L.webp",
+  "origKB": 162.8,
+  "webpKB": 31.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout3_34R.webp",
+  "origKB": 162.0,
+  "webpKB": 30.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout3_midL.webp",
+  "origKB": 155.2,
+  "webpKB": 27.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout3_midR.webp",
+  "origKB": 155.4,
+  "webpKB": 27.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter3_frontC.webp",
+  "origKB": 187.1,
+  "webpKB": 33.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter3_34L.webp",
+  "origKB": 191.8,
+  "webpKB": 33.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter3_34R.webp",
+  "origKB": 191.6,
+  "webpKB": 32.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter3_midL.webp",
+  "origKB": 192.5,
+  "webpKB": 32.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter3_midR.webp",
+  "origKB": 193.5,
+  "webpKB": 31.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor3_frontC.webp",
+  "origKB": 144.1,
+  "webpKB": 26.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor3_34L.webp",
+  "origKB": 137.6,
+  "webpKB": 23.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor3_34R.webp",
+  "origKB": 137.8,
+  "webpKB": 23.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor3_midL.webp",
+  "origKB": 136.1,
+  "webpKB": 22.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor3_midR.webp",
+  "origKB": 136.3,
+  "webpKB": 21.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider3_frontC.webp",
+  "origKB": 184.8,
+  "webpKB": 33.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider3_34L.webp",
+  "origKB": 237.8,
+  "webpKB": 39.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider3_34R.webp",
+  "origKB": 238.1,
+  "webpKB": 38.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider3_midL.webp",
+  "origKB": 210.8,
+  "webpKB": 34.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider3_midR.webp",
+  "origKB": 212.0,
+  "webpKB": 33.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship3_frontC.webp",
+  "origKB": 184.6,
+  "webpKB": 35.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship3_34L.webp",
+  "origKB": 248.8,
+  "webpKB": 46.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship3_34R.webp",
+  "origKB": 249.1,
+  "webpKB": 46.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship3_midL.webp",
+  "origKB": 245.8,
+  "webpKB": 42.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship3_midR.webp",
+  "origKB": 247.7,
+  "webpKB": 41.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber3_frontC.webp",
+  "origKB": 173.1,
+  "webpKB": 33.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber3_34L.webp",
+  "origKB": 170.8,
+  "webpKB": 30.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber3_34R.webp",
+  "origKB": 170.9,
+  "webpKB": 30.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber3_midL.webp",
+  "origKB": 178.7,
+  "webpKB": 29.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber3_midR.webp",
+  "origKB": 179.4,
+  "webpKB": 29.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite3_frontC.webp",
+  "origKB": 216.9,
+  "webpKB": 48.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite3_34L.webp",
+  "origKB": 194.1,
+  "webpKB": 40.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite3_34R.webp",
+  "origKB": 195.3,
+  "webpKB": 39.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite3_midL.webp",
+  "origKB": 226.6,
+  "webpKB": 48.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite3_midR.webp",
+  "origKB": 227.1,
+  "webpKB": 47.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth3_frontC.webp",
+  "origKB": 232.3,
+  "webpKB": 39.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth3_34L.webp",
+  "origKB": 230.1,
+  "webpKB": 41.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth3_34R.webp",
+  "origKB": 230.3,
+  "webpKB": 40.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth3_midL.webp",
+  "origKB": 221.0,
+  "webpKB": 35.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth3_midR.webp",
+  "origKB": 224.1,
+  "webpKB": 34.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan3_frontC.webp",
+  "origKB": 231.2,
+  "webpKB": 45.4,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan3_34L.webp",
+  "origKB": 285.7,
+  "webpKB": 49.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan3_34R.webp",
+  "origKB": 286.5,
+  "webpKB": 49.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan3_midL.webp",
+  "origKB": 302.5,
+  "webpKB": 54.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan3_midR.webp",
+  "origKB": 304.7,
+  "webpKB": 53.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone4_frontC.webp",
+  "origKB": 140.4,
+  "webpKB": 30.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone4_34L.webp",
+  "origKB": 203.8,
+  "webpKB": 39.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone4_34R.webp",
+  "origKB": 203.6,
+  "webpKB": 38.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone4_midL.webp",
+  "origKB": 141.4,
+  "webpKB": 30.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_drone4_midR.webp",
+  "origKB": 141.0,
+  "webpKB": 30.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout4_frontC.webp",
+  "origKB": 161.9,
+  "webpKB": 30.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout4_34L.webp",
+  "origKB": 219.5,
+  "webpKB": 35.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout4_34R.webp",
+  "origKB": 218.8,
+  "webpKB": 35.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout4_midL.webp",
+  "origKB": 187.5,
+  "webpKB": 31.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_scout4_midR.webp",
+  "origKB": 188.7,
+  "webpKB": 30.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter4_frontC.webp",
+  "origKB": 179.9,
+  "webpKB": 33.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter4_34L.webp",
+  "origKB": 195.0,
+  "webpKB": 33.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter4_34R.webp",
+  "origKB": 193.9,
+  "webpKB": 32.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter4_midL.webp",
+  "origKB": 176.8,
+  "webpKB": 28.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_fighter4_midR.webp",
+  "origKB": 178.6,
+  "webpKB": 27.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor4_frontC.webp",
+  "origKB": 165.6,
+  "webpKB": 30.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor4_34L.webp",
+  "origKB": 218.6,
+  "webpKB": 35.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor4_34R.webp",
+  "origKB": 218.5,
+  "webpKB": 35.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor4_midL.webp",
+  "origKB": 160.4,
+  "webpKB": 26.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_interceptor4_midR.webp",
+  "origKB": 161.0,
+  "webpKB": 26.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider4_frontC.webp",
+  "origKB": 164.9,
+  "webpKB": 31.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider4_34L.webp",
+  "origKB": 218.8,
+  "webpKB": 38.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider4_34R.webp",
+  "origKB": 219.1,
+  "webpKB": 36.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider4_midL.webp",
+  "origKB": 208.5,
+  "webpKB": 36.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_raider4_midR.webp",
+  "origKB": 210.6,
+  "webpKB": 35.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship4_frontC.webp",
+  "origKB": 202.2,
+  "webpKB": 44.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship4_34L.webp",
+  "origKB": 266.2,
+  "webpKB": 51.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship4_34R.webp",
+  "origKB": 265.9,
+  "webpKB": 50.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship4_midL.webp",
+  "origKB": 222.7,
+  "webpKB": 43.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_gunship4_midR.webp",
+  "origKB": 223.0,
+  "webpKB": 42.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber4_frontC.webp",
+  "origKB": 117.7,
+  "webpKB": 23.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber4_34L.webp",
+  "origKB": 212.1,
+  "webpKB": 38.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber4_34R.webp",
+  "origKB": 212.0,
+  "webpKB": 37.6,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber4_midL.webp",
+  "origKB": 203.5,
+  "webpKB": 35.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_bomber4_midR.webp",
+  "origKB": 203.8,
+  "webpKB": 34.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite4_frontC.webp",
+  "origKB": 219.0,
+  "webpKB": 49.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite4_34L.webp",
+  "origKB": 291.4,
+  "webpKB": 57.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite4_34R.webp",
+  "origKB": 291.1,
+  "webpKB": 56.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite4_midL.webp",
+  "origKB": 289.5,
+  "webpKB": 58.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_elite4_midR.webp",
+  "origKB": 291.6,
+  "webpKB": 56.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth4_frontC.webp",
+  "origKB": 188.2,
+  "webpKB": 32.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth4_34L.webp",
+  "origKB": 241.7,
+  "webpKB": 36.8,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth4_34R.webp",
+  "origKB": 244.7,
+  "webpKB": 36.2,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth4_midL.webp",
+  "origKB": 237.6,
+  "webpKB": 36.0,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_stealth4_midR.webp",
+  "origKB": 239.7,
+  "webpKB": 35.3,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan4_frontC.webp",
+  "origKB": 244.1,
+  "webpKB": 45.7,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan4_34L.webp",
+  "origKB": 283.4,
+  "webpKB": 50.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan4_34R.webp",
+  "origKB": 284.4,
+  "webpKB": 49.1,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan4_midL.webp",
+  "origKB": 271.3,
+  "webpKB": 44.5,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ },
+ {
+  "file": "imgMecha_titan4_midR.webp",
+  "origKB": 273.3,
+  "webpKB": 42.9,
+  "mime": "image/png",
+  "size": [
+   512,
+   512
+  ]
+ }
+]
