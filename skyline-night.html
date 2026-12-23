@@ -610,10 +610,10 @@
 <script src="assets-export/fleet-list.js"></script>
 <script>if(location.protocol==="file:")document.write('<script src="assets-export/fleet-pack.js"><\/script>');</script>
 <script src="assets-export/fleet.js?v=flight2"></script>
-<script src="assets-export/flight-touch.js?v=flight2"></script>
-<script src="assets-export/night-world.js?v=harbour4"></script>
-<script src="assets-export/skyline.js?v=harbour3"></script>
-<link rel="stylesheet" href="assets-export/skyline.css?v=h5end1">
+<script src="assets-export/flight-touch.js?v=route26"></script>
+<script src="assets-export/night-world.js?v=route26"></script>
+<script src="assets-export/skyline.js?v=route26"></script>
+<link rel="stylesheet" href="assets-export/skyline.css?v=route26">
 </head>
 <body>
 <div class="stage">
@@ -27753,31 +27753,46 @@ function drawBoss(ctx,b) {
     bossKey=bossKey+"_34"+(edge<-.28?"L":edge>.28?"R":"A");
   }
   const bossSize=(b.displaySize||(G.pseudoTrial?258:(b.domain&&b.domain!=="air"?286:180)))*BOSS_BODY_SCALE;
-  const track=BOSS_TRACK_YAW.has(b.skin);
-  let mirror=false, trackKey=null;
-  if(track){
-    const d=Math.abs(G.x-b.x);
-    const want=Math.abs(G.x-b.x)>8?(G.x>b.x?1:-1):(edge<0?-1:1);
-    const aKey=b.skin+"_A", lKey=b.skin+"_L", rKey=b.skin+"_R";
-    const frameImg=k=>{const v=MECHA_KEYS[k];return v?$(v.img):null;};
-    const hasA=frameImg(aKey)&&frameImg(aKey).naturalWidth>0;
-    const hasL=frameImg(lKey)&&frameImg(lKey).naturalWidth>0;
-    if(d<56&&hasA){trackKey=aKey;mirror=false;}
-    else if(hasL){trackKey=want===1?rKey:lKey;mirror=false;}
-    else{mirror=want===1;}
+  // Each directional image can finish loading independently in a webview.
+  // Only suppress the base sprite when the chosen replacement can be drawn.
+  function ready(key){
+    if(!key)return false;
+    const img=mechaVariantForKey(key)?.img || $("img"+key[0].toUpperCase()+key.slice(1));
+    return !!(img?.complete && img.naturalWidth && img.naturalHeight);
+  }
+  let mirror=false,trackKey=null;
+  if(BOSS_TRACK_YAW.has(b.skin)){
+    const dx=G.x-b.x, right= Math.abs(dx)>8 ? dx>0 : edge<0;
+    const side=b.skin+(right?"_R":"_L"),other=b.skin+(right?"_L":"_R");
+    if(Math.abs(dx)<56&&ready(b.skin+"_A"))trackKey=b.skin+"_A";
+    else if(ready(side))trackKey=side;
+    else if(ready(other)){trackKey=other;mirror=true;}
+    else if(ready(b.skin+"_A"))trackKey=b.skin+"_A";
   }
   const drawBossBody=()=>{
-    const keyGround=trackKey||b.skin, keyAir=trackKey||bossKey;
-    if(bossDomain(b.skin)==="sea") drawPlane(ctx,b.skin,b.x,b.y,bossSize,Math.PI,false,true);
-    else if(/^bossLand\d/.test(b.skin)||b.skin==="bossTank"||b.skin==="bossFortress") drawPlane(ctx,keyGround,b.x,b.y,bossSize,0,true,true);
-    else if(b.skin&&b.skin.indexOf("anchor_")===0&&bossDomain(b.skin)!=="air") drawPlane(ctx,keyGround,b.x,b.y,bossSize,0,true,true);
-    else {
-      const bossAngle=G.pseudoTrial?0:(bossKey.indexOf("_34")>=0?0:(b.renderAngle!==undefined?b.renderAngle:bossBaseAngle(b.skin)));
-      drawPlane(ctx,keyAir,b.x,b.y,bossSize,bossAngle,true,true);
+    const domain=bossDomain(b.skin);
+    const key=[trackKey,bossKey,b.skin,"boss"].find(ready);
+    if(!key){
+      // Even if every texture request failed, show the actual target and guns.
+      const r=b.r||60;
+      ctx.save();ctx.translate(b.x,b.y);ctx.globalAlpha=1;
+      ctx.fillStyle="#23384e";ctx.strokeStyle="#ffbb70";ctx.lineWidth=4;
+      for(const x of [-.75,.75]){
+        ctx.fillRect(x*r-r*.22,-r*.56,.44*r,1.4*r);
+        ctx.strokeRect(x*r-r*.22,-r*.56,.44*r,1.4*r);
+      }
+      for(const f of [1,.7,.32]){
+        ctx.beginPath();
+        for(let i=0;i<8;i++)ctx.lineTo(r*f*Math.sin(i*Math.PI/4),r*f*Math.cos(i*Math.PI/4));
+        ctx.closePath();ctx.fillStyle=f===.32?"#ff573e":"#182b42";ctx.fill();ctx.stroke();
+      }
+      ctx.restore();return;
     }
+    const angle=domain!=="air"||G.pseudoTrial||key.includes("_34")?0:(b.renderAngle??bossBaseAngle(b.skin));
+    drawPlane(ctx,key,b.x,b.y,bossSize,angle,true,true);
   };
   if(mirror){ctx.save();ctx.translate(b.x*2,0);ctx.scale(-1,1);}
-  if(!cityFrame || (renderingFlightPlane && bossDomain(b.skin)!=="air")) drawBossBody();
+  if(!cityFrame || !Skyline.hasBossModel(b)) drawBossBody();
   if(mirror)ctx.restore();
   if(b.shield>0){
     ctx.save();ctx.strokeStyle="rgba(79,163,232,.6)";ctx.lineWidth=2;
