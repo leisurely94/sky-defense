@@ -209,11 +209,11 @@ window.Skyline = (() => {
       lightPos.needsUpdate=true;
     };
   }
-  let real=true,world,aspectX=1,aspectY=1,flightTime=0,distance=0,camX=0,camZ=0;
+  let real=true,fleet,world,aspectX=1,aspectY=1,flightTime=0,distance=0,camX=0,camZ=0;
   function advance(g,step){
     if(!enabled||g.showcase3D||!real)return;
     flightTime+=step;
-    distance+=step*(82+48*(1-g.y/H));
+    distance+=step*(46+25*(1-g.y/H));
   }
   function init(){
     if(renderer)return;
@@ -226,7 +226,10 @@ window.Skyline = (() => {
     camera.position.set(0,flight+460,460);camera.rotation.x=-Math.PI/4;
     camera.updateMatrixWorld();
 
-    city=interchange();world=buildNightWorld(T,reflection);world.update(0,0);
+    city=interchange();fleet=buildFleet(T,tide,reflection,()=>{
+      heroReady=false;
+      if(G.mode==='menu')menu(G.playMode);
+    });world=buildNightWorld(T,reflection);world.update(0,0);
     models=new T.Scene();
     shadow=new T.MeshBasicMaterial({color:0x041428,side:T.DoubleSide,transparent:true,opacity:.14,depthWrite:false});
     // Three.js assigns random UUIDs on creation. Warm the pool before a run.
@@ -242,15 +245,30 @@ window.Skyline = (() => {
   }
   // Intersect each logical screen anchor with the shared horizontal flight plane.
   const point=T?new T.Vector3():null;
-  function place(id,x,y,width,yaw,roll=0){
+  const aim=T?new T.Vector3():null;
+  function groundRay(out,x,y){
+    out.set((2*x/W-1)*aspectX,(1-2*y/H)*aspectY,.5).unproject(camera).sub(camera.position);
+    return out.multiplyScalar((flight-camera.position.y)/out.y).add(camera.position);
+  }
+  function place(id,x,y,width,yaw,roll=0,skin,target){
     const i=used[id]||0;used[id]=i+1;
     const {body,shade}=pool[id][i]||allocate(id);
-    point.set((2*x/W-1)*aspectX,(1-2*y/H)*aspectY,.5).unproject(camera).sub(camera.position);
-    point.multiplyScalar((flight-camera.position.y)/point.y).add(camera.position);
+    groundRay(point,x,y);
+    const mesh=fleet[skin]||prototype[id];
+    body.geometry=mesh.geometry;body.material=mesh.material;
+    if(target){
+      // Unproject a short segment: screen-space heading survives camera roll and foreshortening.
+      const dx=target.x-x,dy=target.y-y,d=Math.hypot(dx,dy);
+      if(d>.01){
+        groundRay(aim,x+dx/d*8,y+dy/d*8);
+        yaw=Math.atan2(point.x-aim.x,point.z-aim.z);
+      }
+    }
     const depth=(camera.position.y-flight+camera.position.z-point.z)*Math.SQRT1_2;
-    const scale=width*2*depth*aspectY*Math.tan(camera.fov*Math.PI/360)/H/({boss:170,light:86,heavy:124}[id]||110);
+    const scale=width*2*depth*aspectY*Math.tan(camera.fov*Math.PI/360)/H/(fleet[skin]?1:({boss:170,light:86,heavy:124}[id]||110));
     body.position.copy(point);body.scale.setScalar(scale);
     body.rotation.set(0,yaw,roll,'YXZ');body.visible=true;
+    shade.geometry=body.geometry;
     shade.position.set(point.x+25,6,point.z-15);shade.scale.set(scale,.001,scale);
     shade.rotation.y=yaw;shade.visible=true;
     return body;
@@ -258,6 +276,7 @@ window.Skyline = (() => {
   // A separate depth pass keeps roof antennas below the flight layer.
   function paint(){
     renderer.autoClear=true;
+    if(real)world.reflect(renderer,camera);
     renderer.render(real?world.scene:scene,camera);
     renderer.autoClear=false; renderer.clearDepth();
     renderer.render(models,camera);
@@ -273,8 +292,9 @@ window.Skyline = (() => {
     if(!heroReady&&!failed){
       try{
         init();reset();renderer.setSize(960,1200,false);
-        camera.position.x=-150;camera.updateMatrixWorld();city(0);camera.aspect=.8;camera.updateProjectionMatrix();
-        const plane=place('pilot',576,316,352,-.59,-.32);
+        aspectX=1;camera.fov=38;camera.rotation.z=0;
+        camera.position.set(-110,flight+460,460);camera.updateMatrixWorld();city(0);camera.aspect=.8;camera.updateProjectionMatrix();
+        const plane=place('pilot',576,316,352,-.59,-.32,'player');
         plane.rotation.x=.14;
         place('wing',216,476,100,-.59,-.32);place('wing',920,382,82,-.59,-.32);
         paint();
@@ -333,7 +353,7 @@ window.Skyline = (() => {
       if(c.width!==w||c.height!==h)renderer.setSize(w,h,false);
       aspectX=m?m.playW/width:1;
       camera.aspect=width/height;
-      camera.fov=real?38:2*Math.atan(Math.tan(19*Math.PI/180)*aspectX)*180/Math.PI;
+      camera.fov=real?31:2*Math.atan(Math.tan(19*Math.PI/180)*aspectX)*180/Math.PI;
       camera.updateProjectionMatrix();
       Object.assign(c.style,{display:'block',left:(m?0:(rect.left-parent.left)/zoom)+'px',top:(m?m.top:(rect.top-parent.top)/zoom)+'px',width:width+'px',height:height+'px',transform:'translate('+dx/W*aspectX*100+'%,'+dy/H*100+'%)'});
       cv.parentElement.classList.add('sky-live');
@@ -345,7 +365,7 @@ window.Skyline = (() => {
         const follow=g.paused?0:1-Math.exp(-6*dt);
         camX+=((g.x-576)*.2-bank*24-camX)*follow;
         camZ+=((g.y-460)*.17-camZ)*follow;
-        camera.position.set(camX,flight+460,460+camZ);
+        camera.position.set(camX,flight+385,385+camZ);
         camera.rotation.z=bank*.054;
         tide.value=flightTime;world.update(distance,flightTime);
       }else{
@@ -355,19 +375,37 @@ window.Skyline = (() => {
         camera.position.x=(g.x-576)*.04;
       }
       camera.updateMatrixWorld();
-      {
-        const pilot=place(prototype[g.wallet.aircraft]?g.wallet.aircraft:'pilot',g.x,g.y,101,bank*.16,bank);
-        pilot.material.uniforms.pulse.value=g.invuln>0?.5+.5*Math.sin(g.invuln*19):0;
-        pilot.rotation.x=.04*Math.sin(g.levelTime*3);
+      const project=real?pseudoProjectPoint:(x,y)=>({x,y,k:1});
+      const player=project(g.x,g.y);
+      const horizon=real?{x:W/2+pseudoCamX(),y:-1.5*H}:null;
+      const id=prototype[g.wallet.aircraft]?g.wallet.aircraft:'pilot';
+      const pilot=place(id,player.x,player.y,108*player.k,0,bank*.68,real?(id==='pilot'?'player':id):null,horizon);
+      pilot.material.uniforms.pulse.value=g.invuln>0?.5+.5*Math.sin(g.invuln*19):0;
+      function escort(q,skin,width){
+        const p=project(q.x,q.y);
+        place('wing',p.x,p.y,width*p.k,0,bank*.5,real?skin:null,horizon);
       }
-      for(const q of wingPositions())place('wing',q.x,q.y,31,0,bank*.65);
-      for(const q of laserWingPositions())place('wing',q.x,q.y,38,0,bank*.65);
+      for(const q of wingPositions())escort(q,'wing',36);
+      for(const q of laserWingPositions())escort(q,'laserWing',42);
       for(const e of g.enemies){
         if(e.dead||e.domain!=='air')continue;
         const heavy=e.r>=24||e.eliteMark||['gunship','elite','bomber'].includes(e.type);
-        place(heavy?'heavy':'light',e.x,e.y,Math.max(45,e.r*2.65),-(e.renderAngle??Math.PI),.14*Math.sin(e.x*.01+g.levelTime*2));
+        const p=project(e.x,e.y);
+        const key=(e.skin||e.type).replace(/\d+$/,'');
+        const skin=fleet[key]?key:({drone:'scout',elite:'titan'}[key]||e.type);
+        let target=player;
+        if(e.motion==='cross'||e.motion==='dive'||e.motion==='chase'){
+          const angle=e.warning&&e.attackAngle!=null?e.attackAngle:(e.renderAngle??Math.PI)-Math.PI/2;
+          target=project(e.x+Math.cos(angle)*8,e.y+Math.sin(angle)*8);
+        }
+        const width=heavy?Math.max(86,e.r*2.8):Math.max(67,e.r*2.8);
+        place(heavy?'heavy':'light',p.x,p.y,width*p.k,-(e.renderAngle??Math.PI),.1*Math.sin(e.x*.01+flightTime*2),real?skin:null,real?target:null);
       }
-      if(g.boss)place('boss',g.boss.x,g.boss.y,Math.min(262,Math.max(183,g.boss.r*2.35)),Math.PI,.075*Math.sin(g.levelTime*2));
+      if(g.boss&&(!real||bossDomain(g.boss.skin)==="air")){
+        const b=g.boss,p=project(b.x,b.y),skin=b.skin||'';
+        const key=fleet[skin]?skin:fleet[skin+'C']?skin+'C':'bossWedgeC';
+        place('boss',p.x,p.y,Math.min(262,Math.max(183,b.r*2.35))*p.k,Math.PI,.05*Math.sin(flightTime*2),real?key:null,real?player:null);
+      }
       paint();return true;
     }catch(err){failed=true;hide();console.warn('Skyline',err);return false}
   }

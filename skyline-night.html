@@ -607,9 +607,12 @@
 <script src="assets-export/jungle-showcase3d.js"></script>
 <script src="assets-export/world4k.js"></script>
 <script src="assets-export/skyline-plate.js"></script>
-<script src="assets-export/flight-touch.js?v=3d1"></script>
-<script src="assets-export/night-world.js?v=3d1"></script>
-<script src="assets-export/skyline.js?v=3d1"></script>
+<script src="assets-export/fleet-list.js"></script>
+<script>if(location.protocol==="file:")document.write('<script src="assets-export/fleet-pack.js"><\/script>');</script>
+<script src="assets-export/fleet.js?v=flight2"></script>
+<script src="assets-export/flight-touch.js?v=flight2"></script>
+<script src="assets-export/night-world.js?v=flight2"></script>
+<script src="assets-export/skyline.js?v=flight2"></script>
 <link rel="stylesheet" href="assets-export/skyline.css?v=h5end1">
 </head>
 <body>
@@ -26105,7 +26108,7 @@ function ensurePseudoCanvases() {
   if (!PSEUDO_GROUND_CTX) PSEUDO_GROUND_CTX = PSEUDO_GROUND.getContext("2d");
 }
 function isPseudo3D() {
-  return G.viewMode === "pseudo3d" && ["normal","story","developer","rogue"].includes(G.playMode);
+  return renderingFlightPlane || G.viewMode === "pseudo3d" && ["normal","story","developer","rogue"].includes(G.playMode);
 }
 // 第二十四轮：按当前主题返回第 18 次定稿背景模块；不改后续玩法代码。
 function showcase3DTheme() {
@@ -26137,16 +26140,25 @@ function pseudoCamX(scale = 1) {
 }
 function pseudoProjectPoint(x, y) {
   if (isJungleShowcase3D()) return showcase3DModule().projectGamePoint(x,y,CFG.W,CFG.H);
+  // Keep incoming craft outside the frame until they actually enter.
   const t = Math.pow(clamp(y / CFG.H, 0, 1), 1.12);
   const k = 0.66 + 0.44 * t;
   const camX = pseudoCamX(1);
   return {
     x: CFG.W / 2 + (x - CFG.W / 2) * k + camX,
-    y: t * CFG.H,
+    y: t * CFG.H + ((renderingFlightPlane||onFlightPlane()) ? (y-clamp(y,0,CFG.H))*k : 0),
     k
   };
 }
+function onFlightPlane(){
+  return cityFrame && Skyline.real && Skyline.enabled && !G.showcase3D && G.mode==="play";
+}
 function playerPointerToWorld(p) {
+  if(onFlightPlane()){
+    // At the intended player position the camera offset is -0.07*(x-W/2).
+    const t=clamp(p.y/CFG.H,0,1);
+    return {x:CFG.W/2+(p.x-CFG.W/2)/(.66+.44*t-.07),y:CFG.H*Math.pow(t,1/1.12)};
+  }
   if (isJungleShowcase3D()) return showcase3DModule().unprojectGamePoint(p.x,p.y,CFG.W,CFG.H);
   return p;
 }
@@ -26467,7 +26479,7 @@ function drawBombFlashFx(ctx){
   ctx.fillStyle="rgba(255,150,60,.10)";ctx.fillRect(0,0,CFG.W,CFG.H);
   ctx.restore();
 }
-let cityFrame=false;
+let cityFrame=false,renderingFlightPlane=false;
 function drawClassicWorld(ctx) {
   const pseudo = isPseudo3D();
   const wrap = (x, y, fn) => pseudo ? pseudoWrap(ctx, x, y, fn) : fn();
@@ -26542,9 +26554,10 @@ function drawClassicFloats(ctx) {
     const a = clamp(f.life / (f.max || 0.9), 0, 1);
     ctx.globalAlpha = a;
     ctx.lineWidth = 4; ctx.strokeStyle = "rgba(3,10,8,.72)";
-    ctx.strokeText(String(f.txt), f.x, f.y);
+    const pos=renderingFlightPlane?pseudoProjectPoint(f.x,f.y):f;
+    ctx.strokeText(String(f.txt), pos.x, pos.y);
     ctx.fillStyle = "#ffe9a8";
-    ctx.fillText(String(f.txt), f.x, f.y);
+    ctx.fillText(String(f.txt), pos.x, pos.y);
   }
   ctx.restore();
 }
@@ -26567,7 +26580,8 @@ function render() {
   if(cityFrame){
     ctx.clearRect(0,0,CFG.W,CFG.H);
     ctx.translate(shakeX,shakeY);
-    drawClassicWorld(ctx);
+    renderingFlightPlane=Skyline.real;
+    try{drawClassicWorld(ctx)}finally{renderingFlightPlane=false}
     ctx.restore();return;
   }
   if (isTowerDefense() && G.td && G.mode === "play") { drawTowerDefense(ctx); ctx.restore(); return; }
@@ -27611,7 +27625,9 @@ function drawTransport(ctx) {
 function drawEnemy(ctx,e) {
   ctx.save();if(e.domain!=="air")ctx.globalAlpha=e.surfaceAlpha===undefined?1:e.surfaceAlpha;
   if(e.warning && e.attackAngle!==null) {
-    ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.attackAngle);ctx.strokeStyle="#ffc36f";ctx.lineWidth=2;ctx.setLineDash([6,5]);
+    ctx.save();ctx.translate(e.x,e.y);
+    ctx.rotate(renderingFlightPlane ? pseudoScreenAngle(e.x,e.y,Math.cos(e.attackAngle)*60,Math.sin(e.attackAngle)*60) : e.attackAngle);
+    ctx.strokeStyle="#ffc36f";ctx.lineWidth=2;ctx.setLineDash([6,5]);
     ctx.beginPath();ctx.moveTo(20,0);ctx.lineTo(110,0);ctx.stroke();ctx.restore();
   }
   const sizesPseudo={scout:84,fighter:84,interceptor:80,raider:84,gunship:128,bomber:131,carrier:139,elite:106,stealth:100,titan:120};
@@ -27761,7 +27777,7 @@ function drawBoss(ctx,b) {
     }
   };
   if(mirror){ctx.save();ctx.translate(b.x*2,0);ctx.scale(-1,1);}
-  if(!cityFrame) drawBossBody();
+  if(!cityFrame || (renderingFlightPlane && bossDomain(b.skin)!=="air")) drawBossBody();
   if(mirror)ctx.restore();
   if(b.shield>0){
     ctx.save();ctx.strokeStyle="rgba(79,163,232,.6)";ctx.lineWidth=2;
