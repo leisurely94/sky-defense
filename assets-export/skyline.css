@@ -39,3 +39,52 @@
   #r153Menu .r153-status{flex-shrink:0}
   #skySwitch:not([hidden]){top:33px;padding:6px 9px;font-size:11px}
 }
+/* Relative touch flight. Stage and input glass share the same CSS rotation. */
+#flightGlass{display:none}
+body.flight-phone{margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none}
+.flight-phone .stage,.flight-phone #flightGlass{position:fixed!important;inset:0 auto auto 0!important;width:var(--fg-width)!important;height:var(--fg-height)!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden;zoom:1!important;transform-origin:top left}
+.flight-turned .stage,.flight-turned #flightGlass{transform:translateX(var(--fg-height)) rotate(90deg)}
+.flight-phone #cv,.flight-phone #jungleShowcaseCanvas,.flight-phone #world4KCanvas{position:absolute!important;left:var(--fg-left)!important;top:var(--fg-top)!important;width:var(--fg-playW)!important;height:var(--fg-playH)!important}
+.flight-phone #hud,.flight-phone #touchCombatUi,.flight-phone #skyInstruments,.flight-phone #missionHint,.flight-phone #aircraftHud{display:none!important}
+.flight-phone #flightGlass{display:block;z-index:58;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#e6f9ff;font:600 12px/1.25 system-ui;--fl:max(9px,env(safe-area-inset-left));--fr:max(9px,env(safe-area-inset-right));--ft:max(5px,env(safe-area-inset-top));--fb:max(10px,env(safe-area-inset-bottom));background:linear-gradient(#020e1ca8,transparent 17%)}
+.flight-turned #flightGlass{--fl:max(9px,env(safe-area-inset-top));--fr:max(9px,env(safe-area-inset-bottom));--ft:6px;--fb:10px}
+#flightGlass>*{pointer-events:none}
+#fgReadout{position:absolute;top:var(--ft);left:calc(var(--fl) + 51px);right:calc(var(--fr) + 51px);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;text-shadow:0 1px 3px #001}
+.fgBars{width:30%;max-width:230px;background:#031527bb;padding:5px 9px;border-radius:6px}
+.fgBars div{display:flex;justify-content:space-between;gap:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fgBars i{display:block;height:4px;background:#35475c;margin:3px 0 0;border-radius:2px;overflow:hidden}
+.fgBars u{display:block;height:100%;background:#48edc6}
+#fgShield,#fgEnemyShield{background:#61bbff}
+#fgEnemyLife{background:#ff725f}
+.fgMid{text-align:center;padding:3px 6px;background:#03152788;border-radius:6px}
+.fgMid span{display:block;color:#ffda87;margin-top:2px;font-size:11px}
+#flightGlass button{pointer-events:auto;position:absolute;width:44px;height:44px;color:#eaffff;font:600 12px/1.2 system-ui;touch-action:none;background:#071c31c9;border:1px solid #82cde680;border-radius:14px;box-shadow:0 3px 12px #0017}
+#fgPause{top:var(--ft);right:var(--fr);font-size:18px!important}
+#fgFull{top:var(--ft);left:var(--fl)}
+#fgView{bottom:var(--fb);left:var(--fl)}
+#flightGlass #fgEmp{bottom:var(--fb);right:var(--fr);width:62px;height:62px;white-space:pre;border-radius:50%;background:radial-gradient(circle closest-side,#071e32 89%,transparent 91%),conic-gradient(#6eeaff var(--energy),#34536c7a 0)}
+#flightGlass #fgEmp.charged{box-shadow:0 0 18px #48e9ff;color:#7bffff}
+#flightGlass button:active{filter:brightness(1.6)}
+#fgDial{position:absolute;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:1px solid #abfdff93;box-shadow:inset 0 0 14px #5be8f333}
+#fgStatus{position:absolute;bottom:calc(var(--fb) + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#051629d9;color:#bfecff;padding:5px 12px;border-radius:14px}
+#fgStatus:empty{display:none}
+#flightGlass.fgDamage{box-shadow:inset 0 0 35px #ff483477}
+.flight-upright #fgReadout{flex-wrap:wrap;top:calc(var(--ft) + 50px);left:10px;right:10px}
+.flight-upright .fgBars{width:48%}
+.flight-upright .fgMid{position:absolute;top:-46px;left:50%;transform:translateX(-50%)}
+@media(pointer:coarse){
+  #r153Menu .r153-terminal{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+  #r153Menu .r153-head{order:-2}
+  #r153Menu .r153-actions{order:-1;padding:5px 0;position:sticky;top:0;z-index:5;background:#0c2233}
+  #r153Menu .r153-primary{min-height:44px}
+  #r153Menu .r153-footer{overflow-x:auto;justify-content:flex-start}
+  #r153Menu .r153-nav{min-width:52px;font-size:11px}
+  #r153Menu .r153-head-tools{margin-right:80px}
+  #r153Menu .r153-brand-en{font-size:8px}
+}
+@media(pointer:coarse) and (orientation:landscape){
+  #r153Menu .r153-hero{width:40%;height:100%}
+  #r153Menu .r153-terminal{width:60%;height:100%}
+  #r153Menu .r153-hero-copy{bottom:10px}
+  #r153Menu .r153-hero-title{font-size:24px}
+}

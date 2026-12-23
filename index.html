@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>苍穹防线 · 雾港夜航</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060d18'/%3E%3Cpath d='M16 4 L20 20 L16 17 L12 20 Z' fill='%234fc3f7'/%3E%3Ccircle cx='16' cy='12' r='2' fill='%23ffd166'/%3E%3C/svg%3E">
 <style>
@@ -607,8 +607,10 @@
 <script src="assets-export/jungle-showcase3d.js"></script>
 <script src="assets-export/world4k.js"></script>
 <script src="assets-export/skyline-plate.js"></script>
-<script src="assets-export/skyline.js"></script>
-<link rel="stylesheet" href="assets-export/skyline.css">
+<script src="assets-export/flight-touch.js?v=3d1"></script>
+<script src="assets-export/night-world.js?v=3d1"></script>
+<script src="assets-export/skyline.js?v=3d1"></script>
+<link rel="stylesheet" href="assets-export/skyline.css?v=3d1">
 </head>
 <body>
 <div class="stage">
@@ -24987,10 +24989,11 @@ window.addEventListener("keydown",e=>{
 });
 function toggleJungleShowcase3D() {
   if(Skyline.eligible(G.playMode)&&Skyline.available&&!G.pseudoSample&&!G.pseudoTrial&&G.mode==="play"){
-    if(G.showcase3D){G.showcase3D=false;G.viewMode="topdown";if(!Skyline.enabled)Skyline.toggle();}
+    if(G.showcase3D){G.showcase3D=false;G.viewMode="topdown";Skyline.setReal(true);if(!Skyline.enabled)Skyline.toggle();}
+    else if(Skyline.enabled&&Skyline.real){Skyline.setReal(false);}
     else if(Skyline.enabled){Skyline.toggle();G.viewMode="topdown";}
     else {G.showcase3D=true;G.viewMode="pseudo3d";}
-    floatText(CFG.W/2,CFG.H*.34,G.showcase3D?"原版 30°":Skyline.enabled?"雾港夜航 45°":"原版 2D");return;
+    floatText(CFG.W/2,CFG.H*.34,G.showcase3D?"原版 30°":Skyline.enabled?(Skyline.real?"立体夜航 45°":"原画夜航 45°"):"原版 2D");return;
   }
   // 第二十四轮：恢复第 18 次定稿背景；丛林沿用 F7，其余主题使用原生 4K 长图。
   if (!["normal","story","developer","rogue"].includes(G.playMode)) {
@@ -25577,6 +25580,7 @@ function update(step) {
   // 地表与云层使用有效战斗时间，不在暂停/基地推进。
   if (G.mode !== "play") { if (G.shake > 0) G.shake = Math.max(0, G.shake - step * 40); return; }
   if (G.paused) return;
+  if(Skyline.eligible(G.playMode))Skyline.advance(G,step);
   if (isTowerDefense() && G.td) { updateTowerDefense(step); return; }
   if (isExplore() && G.ex) { updateExplore(step); return; }
   if (G.bossClear) {
@@ -25618,7 +25622,7 @@ function update(step) {
   const kb = G.keys;
   let dx = 0, dy = 0;
   if (G.pointer) {
-    const t = 1 - Math.pow(0.001, step);
+    const t = FlightTouch.dragging ? 1-Math.exp(-19*step) : 1 - Math.pow(0.001, step);
     const mul=(G.slow>0?CFG.ebulletProps.slow.slowMoveMul:1)*chipSpeedMul();
     G.x += (G.pointer.x - G.x) * t * mul;
     G.y += (G.pointer.y - G.y) * t * mul;
@@ -26528,6 +26532,7 @@ function drawClassicFloats(ctx) {
   ctx.restore();
 }
 function render() {
+  FlightTouch.sync(G);
   if(currentGamePixelRatio()!==gamePixelRatio){applyGameResolution(false);return;}
   syncResolutionStage();
 
@@ -27810,8 +27815,8 @@ function toGame(e) {
 }
 cv.addEventListener("pointerdown", e => { e.preventDefault(); ensureAudio(); if(G.mode==="play"&&isTowerDefense()&&G.td){const p=toGame(e);G.mouse=p;tdPointerDown(p);return;} if(G.mode==="play"&&isExplore()&&G.ex){const p=toGame(e);G.mouse=p;if(exploreClick(p.x,p.y))return;} if(G.storyDialogOpen){advanceStoryDialogue();return;} if(G.storyGate)return; cv.setPointerCapture(e.pointerId); G.mouse=toGame(e); G.pointer = playerPointerToWorld(toGame(e)); });
 cv.addEventListener("pointermove", e => { const __p=toGame(e); G.mouse = __p; if(G.mode==="play"&&isTowerDefense()&&G.td)tdPointerMove(__p); if (G.pointer) G.pointer = playerPointerToWorld(__p); });
-window.addEventListener("pointerup", () => { G.pointer = null; });
-window.addEventListener("pointercancel", () => { G.pointer = null; });
+window.addEventListener("pointerup", () => { if(!FlightTouch.dragging)G.pointer = null; });
+window.addEventListener("pointercancel", () => { if(!FlightTouch.dragging)G.pointer = null; });
 window.addEventListener("keydown", e => {
   ensureAudio();
   if(e.code==="KeyV"){e.preventDefault();if(!e.repeat)toggleJungleShowcase3D();return;}
@@ -27974,7 +27979,7 @@ function fitStage(){
 }
 function applyOrientation(){
  const o=$("rotateOverlay");if(!o)return;const portrait=innerWidth<innerHeight,coarse=matchMedia("(pointer:coarse)").matches;
- const blocked=coarse&&portrait&&G.mode==="play"&&!G.allowPortrait;
+ const blocked=coarse&&portrait&&G.mode==="play"&&!G.allowPortrait&&!FlightTouch.eligible(G);
  if(blocked&&!G.paused)togglePause();o.classList.toggle("hide",!blocked);fitStage();
 }
 document.querySelectorAll("[data-shop-tab]").forEach(b=>b.onclick=()=>{G.shopTab=b.dataset.shopTab;syncShopGroups();document.querySelector("#ovShop .card").scrollTop=0;});
@@ -28013,7 +28018,7 @@ function syncTouchUi(){
  if(show){
   const ready=G.ult>=CFG.ult.maxEnergy&&G.ultCd<=0&&!G.bossClear;
   $("touchBtnEmp").classList.toggle("notready",!ready);
-  $("touchBtnView").textContent=cityFrame?"45°":G.showcase3D?"30°":"2D";
+  $("touchBtnView").textContent=cityFrame?(Skyline.real?"3D":"原画"):G.showcase3D?"30°":"2D";
  }
  const joy=$("touchJoyUi");
  if(joy&&joy.classList.contains("hide")===touchJoyActive())joy.classList.toggle("hide",!touchJoyActive());
