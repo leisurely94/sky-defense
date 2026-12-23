@@ -610,7 +610,7 @@
 <script src="assets-export/flight-touch.js?v=3d1"></script>
 <script src="assets-export/night-world.js?v=3d1"></script>
 <script src="assets-export/skyline.js?v=3d1"></script>
-<link rel="stylesheet" href="assets-export/skyline.css?v=3d1">
+<link rel="stylesheet" href="assets-export/skyline.css?v=h5end1">
 </head>
 <body>
 <div class="stage">
@@ -926,6 +926,12 @@
 
 </div>
 
+<div id="tdResult" role="dialog" aria-modal="true" aria-labelledby="tdResultTitle" hidden>
+  <div class="card">
+    <h1 id="tdResultTitle"></h1><p id="tdResultStats"></p>
+    <div class="btns"><button class="btn pri" onclick="tdRestart()">再战</button><button class="btn" onclick="tdReturnMenu()">返回菜单</button></div>
+  </div>
+</div>
 <!-- 暂停菜单放在 stage 外，避免继承战斗舞台 zoom；卡片尺寸由 JS 单独封顶 -->
 <div class="ov hide" id="ovPause">
   <div class="card" id="pauseMenuCard" style="max-width:400px">
@@ -20870,6 +20876,7 @@
 </script>
 <script>
 "use strict";
+const shortLandscape = matchMedia("(orientation:landscape) and (max-height:540px)");
 const LS = window.__SKYDEFENSE_STORE__ || window.localStorage;
 /* ===== 配置源（唯一权威：逻辑、HUD、基地共用） ===== */
 const CFG = {
@@ -24827,7 +24834,10 @@ function gameOver(reason) {
   $("overStats").insertAdjacentHTML("beforeend","<span>新增武器升级 制导激光 "+(G.stats.guidedLaserUp||0)+" / 集束炸弹 "+(G.stats.clusterUp||0)+" / 穿甲弹 "+(G.stats.armorPiercingUp||0)+" / 磁轨炮 "+(G.stats.railgunUp||0)+" / EMP "+(G.stats.empUp||0)+" / 无人机 "+(G.stats.droneWingUp||0)+"</span>");
   $("overStats").insertAdjacentHTML("beforeend",damageBreakdown());
   $("overStats").insertAdjacentHTML("beforeend","<span>当前关重试 <b>"+G.retryCount+"</b> 次 · 本关已领杂兵分 <b>"+G.regularEarned+"/"+G.regularBudget+"</b></span>");
-  $("ovOver").classList.remove("hide");applyOrientation();
+  $("ovOver").classList.remove("hide");
+  if(shortLandscape.matches)for(const detail of $("overStats").querySelectorAll("details"))detail.open=false;
+  $("ovOver").querySelector(".card").scrollTop=0;
+  applyOrientation();
   updateHUD();
 }
 
@@ -25077,7 +25087,9 @@ function openShop(source) {
   G.mode = "shop"; G.stats.shopOpen++; G.keys = {}; G.pointer = null;
   syncResolutionStage();
   renderShop();
-  $("ovShop").classList.remove("hide");applyOrientation();
+  $("ovShop").classList.remove("hide");
+  $("ovShop").querySelector(".card").scrollTop=0;
+  applyOrientation();
   saveGame();
 }
 function openShopFromPause(){
@@ -26533,6 +26545,7 @@ function drawClassicFloats(ctx) {
 }
 function render() {
   FlightTouch.sync(G);
+  syncTowerResult();
   if(currentGamePixelRatio()!==gamePixelRatio){applyGameResolution(false);return;}
   syncResolutionStage();
 
@@ -41790,7 +41803,23 @@ function tdDrawHelp(ctx, L) {
   ctx.restore();
 }
 
+function syncTowerResult(){
+  const panel=$("tdResult"),td=G.td;
+  const show=shortLandscape.matches && G.mode==="play" && !G.paused && isTowerDefense() && td && (td.state==="victory"||td.state==="defeat");
+  if(!show){if(!panel.hidden)panel.hidden=true;return;}
+  if(!panel.hidden)return;
+  const win=td.state==="victory";
+  const name=td.runMode===TD_MODE_STAGE ? "第 "+(td.stageIndex+1)+" 关 · "+td.stageName : "随机战场 · "+tdCurrentTheme().name;
+  $("tdResultTitle").textContent=win?"防线守住了":"基地失守";
+  $("tdResultStats").textContent=[
+    name+(win?" · "+td.maxWave+" 波全部清除":" · 第 "+td.wave+" 波失守"),
+    "击破 "+td.kills+" · 漏怪 "+td.leaks+" · 基地耐久 "+Math.ceil(td.baseHp)+"/"+Math.ceil(td.baseMaxHp),
+    "基地 Lv"+td.baseLevel+" · 防御塔 "+td.towers.length+" · 合金 "+td.alloy
+  ].join("\n");
+  panel.hidden=false;
+}
 function tdDrawOverlay(ctx, L) {
+  if(!$("tdResult").hidden)return;
   const td = G.td;
   ctx.save();
   ctx.fillStyle = "rgba(3,8,12,.72)";
