@@ -75,6 +75,7 @@ window.buildNightWorld=function(T,environment){
   const bulbs=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexColors:true,
     vertexShader:`attribute float radius;varying vec3 tint;void main(){vec4 v=modelViewMatrix*vec4(position,1.);tint=color;gl_Position=projectionMatrix*v;gl_PointSize=clamp(radius*900./max(200.,-v.z),2.,115.);}`,
     fragmentShader:`varying vec3 tint;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(tint,exp(-r*10.)*.65+exp(-r*42.));}`});
+  function buildDistrict(kind){
   const root=new T.Group(),pos=[],rgb=[],uv=[],ids=[],lit=[],colors=[],radii=[];
   const deckSamples=[],supports=[];
   const steel=0x192939,black=0x101a2b,edge=0x445465,ice=0x80daff,rose=0xff408e,amber=0xffd5a0;
@@ -112,7 +113,7 @@ window.buildNightWorld=function(T,environment){
   // Rail, beams and crash barriers use the same frames as the road deck.
   let railPath;
   function bridge(points,width,lanes,rail=false){
-    const path=new T.CatmullRomCurve3(points),len=path.getLength(),count=Math.ceil(len/5);
+    const path=new T.CatmullRomCurve3(points),len=path.getLength(),count=Math.ceil(len/(kind?9:5));
     if(rail)railPath=path;
     let prev;
     for(let i=0;i<=count;i++){
@@ -151,6 +152,7 @@ window.buildNightWorld=function(T,environment){
   const main=trace(111,[[711,992],[724,820],[762,625],[827,474],[924,333],[1065,224],[1199,152]]);
   const first=main[0],last=main[main.length-1];
   const join=shift(first,0,0,-period);
+  if(kind===0){
   bridge([...main,shift(last,6,0,-47),new V(195,111,-496),new V(49,111,-451),shift(join,-2,0,34),join],34,3);
   bridge(trace(69,[[-100,210],[330,301],[580,367],[806,429],[1100,475],[1420,539],[1800,620]]),16,2);
   bridge(trace(47,[[328,1015],[465,815],[627,630],[702,495],[657,417],[526,362],[290,300]]),12,1);
@@ -159,6 +161,58 @@ window.buildNightWorld=function(T,environment){
   bridge(trace(26,[[1540,545],[1281,499],[1057,410],[978,330],[1096,241],[1327,96]]),12,1);
   bridge(trace(88,[[-460,694],[154,465],[415,356],[648,254],[845,151],[1011,22],[1115,-76]]),10,1,true);
   bridge(trace(56,[[1190,1040],[1072,756],[1081,519],[1159,328],[1253,140]]),19,2);
+  }else{
+    // Join every district at the surveyed elevation, width and heading.
+    const at=(dx,d,h=111)=>shift(first,dx,h-111,-d);
+    const bends=[[0,0,0],[118,-80,-95],[-96,-149,-40],[55,126,92],
+      [-135,40,130],[25,-22,32],[132,148,30],[-50,-130,-82]][kind-1];
+    bridge([first,at(3,55),...bends.map((x,j)=>at(x,184+j*174)),at(-3,686),join],34,3);
+    const across=(h,a,b,c,rail=false)=>bridge([at(-740,a,h),at(-280,a,h),at(0,b,h),
+      at(280,c,h),at(740,c,h)],rail?9:17,rail?1:2,rail);
+    if(kind===1){
+      // Cable-stayed crossing over open water.
+      for(const d of [211,498]){
+        for(const side of [-1,1]){
+          const p=at(side*43,d,0);
+          block(p.x,0,p.z,4,231,6);lamp(at(side*43,d,232),rose,50);
+          for(const dir of [-1,1])for(let j=1;j<=7;j++){
+            const a=at(side*43,d,172+7*j),b=at(side*32,d+dir*18*j,112);
+            quad(a,b,shift(b,0,1,0),shift(a,0,1,0),j%3?edge:ice,j%3?2:3);
+          }
+        }
+        block(first.x,196,first.z-d,46,6,5);
+      }
+    }else if(kind===2){
+      for(let i=0;i<4;i++)across(55,110+45*i,325+42*i,480+47*i,i===2);
+    }else if(kind===3||kind===7){
+      // Container port and rail terminal on opposite banks.
+      const side=kind===3?1:-1;
+      across(62,135,112,150,side<0);
+      block(side*258,0,-212,149,9,192);
+      for(let j=0;j<6;j++)for(let i=0;i<10;i++){
+        const x=side*(141+j*42),z=-51-i*35,h=8+(i*7+j*11)%21;
+        block(x,9,z,17,h,12,[steel,0x234459,0x914534,edge][(i+j*j)%4]);
+        if(i%3===0)lamp(new V(x,10+h,z),amber,21);
+      }
+      for(let z of [-84,-230,-362]){
+        for(let x of [129,221])block(side*x,9,z,5,104,6,edge);
+        block(side*146,113,z,119,7,6,edge);lamp(new V(side*27,119,z),rose,44);
+      }
+      if(kind===7)across(72,681,590,452);
+    }else if(kind===4||kind===8){
+      const side=kind===4?-1:1;
+      const ring=(x,d,r,h)=>bridge(Array.from({length:17},(_,j)=>
+        at(x+r*Math.cos(j*Math.PI/8),d+r*Math.sin(j*Math.PI/8),h)),12,1);
+      ring(side*170,371,kind===4?175:129,59);
+      if(kind===8)ring(-159,369,126,42);
+      across(24,560,384,171,true);
+    }else if(kind===5){
+      across(42,525,228,139);across(75,216,482,622,true);
+    }else{
+      across(58,346,364,339,true);
+      for(const d of [147,281,415,549])gate(first.x,first.z-d,0,111,73);
+    }
+  }
   // Leave the clearance envelope of every lower carriageway free of supports.
   for(const [p,width] of supports){
     if(!deckSamples.some(([q,r])=>q.y<p.y && Math.hypot(q.x-p.x,q.z-p.z)<r+7))pier(p,width);
@@ -175,8 +229,8 @@ window.buildNightWorld=function(T,environment){
       if(i%2===0)lamp(at(i,2,5),i===4||i===6?rose:ice,42);
     }
   }
-  gate(last.x,last.z,-.43,104,62);
-  const near=survey(1151,400,0);gate(near.x,near.z,-.25,1,76);
+  if(!kind)gate(last.x,last.z,-.43,104,62);
+  const near=survey(1151,400,0);if(!kind)gate(near.x,near.z,-.25,1,76);
   // Steel parapets, services and the original high-rise facade swatches.
   const skins=[
     [[1512,85],[1584,78],[1584,323],[1459,365]],
@@ -227,6 +281,7 @@ window.buildNightWorld=function(T,environment){
     }
     lamp(led(.5,108),ice,88);
   }
+  if(!kind){
   tower(-277,-272,65,46,229,.18,1,true);
   // Narrow office spires and quays on the inside of the approach bend.
   block(-134,0,-395,102,5,83);
@@ -255,13 +310,33 @@ window.buildNightWorld=function(T,environment){
     tower(s*(447+Math.sin(i*72)*18),z,41,39,150+84*Math.cos(i*7+s),s*.29,i%4);
     tower(s*554,z,51,43,192+71*Math.sin(i*33+s),s*.19,(i+1)%4);
   }
+  }else{
+    const inset=[0,358,399,431,382,333,136,432,355][kind];
+    for(const side of [-1,1])for(let j=0;j<7;j++){
+      const phase=kind*13+j*37+side*3;
+      const z=first.z-55-j*104,x=side*(inset+42+39*Math.cos(phase));
+      tower(x,z,34+8*Math.sin(phase),35,133+85*Math.sin(phase*2),.25*Math.cos(phase),j%4);
+      if(kind===6||kind===5)tower(x+side*119,z,48,41,180+54*Math.cos(phase),-.18,(j+1)%4);
+    }
+    if(kind===4)tower(first.x-170,first.z-371,46,48,245,.3,1,true);
+    if(kind===8)for(let x of [-159,170])tower(first.x+x,first.z-370,37,34,177,-.2,2);
+  }
   const geo=new T.BufferGeometry();
   for(const [key,a,n] of [['position',pos,3],['kind',ids,1],['tint',rgb,3],['uv',uv,2]])geo.setAttribute(key,new T.Float32BufferAttribute(a,n));
   geo.computeVertexNormals();root.add(new T.Mesh(geo,surface));
   const dots=new T.BufferGeometry();
   for(const [key,a,n] of [['position',lit,3],['color',colors,3],['radius',radii,1]])dots.setAttribute(key,new T.Float32BufferAttribute(a,n));
   root.add(new T.Points(dots,bulbs));
-  const sections=[root,root.clone(),root.clone()];scene.add(...sections);
+  return {root,railPath};
+  }
+  const districts=Array.from({length:9},(_,i)=>buildDistrict(i));
+  const sections=districts.map(d=>d.root);scene.add(...sections);
+  // Rotate the order within each trio on subsequent laps. Even across
+  // lap boundaries a mesh cannot be needed at two visible positions.
+  function districtAt(n){
+    const set=Math.floor(((n%9+9)%9)/3);
+    return set*3+((n+Math.floor(n/9)*(set+1))%3+3)%3;
+  }
   // Separate articulated carriages: roof, windscreen and a photographic window strip.
   const trainGeo=new T.BoxGeometry(7,6,22);
   const carriage=new T.ShaderMaterial({uniforms:common,
@@ -280,10 +355,10 @@ window.buildNightWorld=function(T,environment){
       }
       gl_FragColor=vec4(c,1.);
     }`});
-  const train=sections.map(tile=>Array.from({length:7},()=>{
+  const train=sections.map((tile,i)=>!districts[i].railPath?[]:Array.from({length:7},()=>{
     const car=new T.Mesh(trainGeo,carriage);tile.add(car);return car;
   }));
-  const railLength=railPath.getLength(),axis=new V(0,0,1);
+  const axis=new V(0,0,1);
 
   // Only the skyline beyond the playable district is a distant matte.
   const skyline=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
@@ -328,10 +403,14 @@ window.buildNightWorld=function(T,environment){
     renderer.setRenderTarget(null);skyline.visible=river.visible=true;
   },update(distance,time){
     tick.value=time;scroll.value=distance;
-    const offset=(distance+period*.5)%period-period*.5;
-    sections.forEach((tile,i)=>{
-      tile.position.z=offset+(i-1)*period;
-      tile.visible=tile.position.z<900;
+    const index=Math.floor((distance+period*.5)/period);
+    for(const tile of sections)tile.visible=false;
+    for(let n=index-1;n<=index+2;n++){
+      const i=districtAt(n),tile=sections[i],railPath=districts[i].railPath;
+      tile.position.z=distance-n*period;
+      tile.visible=tile.position.z<960&&tile.position.z> -1110;
+      if(!tile.visible||!railPath)continue;
+      const railLength=railPath.getLength();
       for(let j=0;j<train[i].length;j++){
         const car=train[i][j],d=(time*31+railLength*.69)%(railLength+190)-j*23;
         car.visible=d>=0&&d<=railLength;
@@ -340,6 +419,6 @@ window.buildNightWorld=function(T,environment){
         car.position.copy(railPath.getPointAt(t));car.position.y+=3.45;
         car.quaternion.setFromUnitVectors(axis,railPath.getTangentAt(t).negate());
       }
-    });
+    }
   }};
 };

@@ -90,7 +90,7 @@ body.flight-phone{margin:0;overflow:hidden;overscroll-behavior:none;touch-action
 }
 
 /* Short landscape screens: reserve the safe edges and keep actions reachable. */
-@media (orientation:landscape) and (max-height:540px) {
+@media (orientation:landscape) and (max-height:540px), (orientation:portrait) and (max-width:540px) and (pointer:coarse) {
   #ovOver,#ovShop,#ovRogue {
     padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right))
             max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
@@ -139,7 +139,7 @@ body.flight-phone{margin:0;overflow:hidden;overscroll-behavior:none;touch-action
   #ovBasic .shop-head,#ovChipWarehouse .shop-head {position:static}
 }
 #tdResult {display:none}
-@media (orientation:landscape) and (max-height:540px) {
+@media (orientation:landscape) and (max-height:540px), (orientation:portrait) and (max-width:540px) and (pointer:coarse) {
   #ovOver h1 {position:sticky;top:0;z-index:2;margin:0;padding:7px 0;background:#0a1220}
   #ovOver .card {scroll-padding-top:42px}
   #ovOver summary {min-height:44px;box-sizing:border-box}
@@ -159,3 +159,31 @@ body.flight-phone{margin:0;overflow:hidden;overscroll-behavior:none;touch-action
   #tdResult .btns {position:sticky;bottom:0;padding:10px 0;background:#0a1220}
   #tdResult button {flex:1;min-height:46px}
 }
+
+/* A game turned with CSS stays turned through the base, loadout and retry. */
+body.result-phone {overflow:hidden;overscroll-behavior:none}
+.result-phone .stage {max-width:100vw!important;zoom:1!important;transform:none!important}
+.result-phone :is(#ovShop,#ovOver,#ovRogue,#ovBasic,#ovChipWarehouse,#ovPause,#achPanel) {
+  position:fixed!important;inset:0 auto auto 0!important;box-sizing:border-box;
+  width:var(--result-w)!important;height:var(--result-h)!important;max-width:none!important;
+  transform-origin:0 0;overflow:hidden;
+}
+.result-turned :is(#ovShop,#ovOver,#ovRogue,#ovBasic,#ovChipWarehouse,#ovPause,#achPanel) {
+  transform:translateX(var(--result-h)) rotate(90deg)!important;
+  padding:6px max(10px,env(safe-area-inset-bottom)) 6px max(10px,env(safe-area-inset-top))!important;
+}
+.result-phone :is(#ovShop,#ovOver,#ovRogue,#ovBasic,#ovChipWarehouse,#ovPause)>.card {
+  max-height:100%!important;max-width:100%;margin:0;min-width:0;min-height:0;
+  overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;
+}
+.result-phone #pauseMenuCard{transform:none!important}
+.result-phone #ovShop .card {width:100%;padding:0 12px}
+.result-phone #ovShop .shop-head {position:static}
+.result-phone #ovShop .shop-footer {bottom:0;z-index:8}
+.result-phone #ovShop .shopcard {min-width:0}
+.result-phone #ovShop .shop-head-actions {min-width:0;flex-wrap:wrap}
+.result-phone #ovShop .shop-title-row {flex-wrap:wrap}
+.result-phone #ovShop .shop-tabs {touch-action:pan-x pan-y}
+.result-phone #achToast {pointer-events:none}
+body.result-turned #achToast {top:50%!important;left:auto!important;right:14px!important;transform:translate(50%,-50%) rotate(90deg)!important;transform-origin:center}
+.result-turned .ov>.card {touch-action:none!important}

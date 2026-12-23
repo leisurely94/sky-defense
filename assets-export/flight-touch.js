@@ -77,7 +77,52 @@ window.FlightTouch=(()=>{
     document.addEventListener('visibilitychange',stop);
     note('任意位置滑动控机 · 右下角释放 EMP');
   }
+  // The browser can keep a stale landscape layout viewport after the stage
+  // is rotated. Pin post-flight dialogs to the *visible* viewport instead.
+  // Transformed overflow containers in mobile WebViews can ignore a swipe
+  // along physical X. Map that gesture to the card's local scroll axis.
+  let swipe=null;
+  document.addEventListener('touchstart',e=>{
+    swipe=null;
+    if(!document.body.classList.contains('result-turned')||e.touches.length!==1)return;
+    const card=e.target.closest('.ov>.card');
+    if(!card||card.scrollHeight<=card.clientHeight)return;
+    const {clientX:x,clientY:y}=e.touches[0];
+    swipe={card,x,y,top:card.scrollTop};
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!swipe||e.touches.length!==1)return;
+    const dx=e.touches[0].clientX-swipe.x,dy=e.touches[0].clientY-swipe.y;
+    if(!swipe.active){
+      if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
+      if(Math.abs(dy)>Math.abs(dx)){swipe=null;return}
+      swipe.active=true;
+    }
+    if(e.cancelable)e.preventDefault();
+    swipe.card.scrollTop=swipe.top+dx;
+  },{passive:false});
+  let resultKey='';
+  function syncResult(g){
+    const active=supported()&&['normal','developer','rogue','story'].includes(g.playMode)
+      && (['shop','over','cards'].includes(g.mode)||(g.mode==='play'&&g.paused));
+    const m=active?size(g):null;
+    const key=m?[g.mode,m.width,m.height,m.rotated].join('/'):'';
+    if(resultKey===key)return;
+    resultKey=key;
+    const b=document.body;
+    b.classList.toggle('result-phone',!!m);
+    b.classList.toggle('result-turned',!!m?.rotated);
+    if(!m)return;
+    b.style.setProperty('--result-w',m.width+'px');
+    b.style.setProperty('--result-h',m.height+'px');
+    if(g.mode==='over'){
+      const card=document.querySelector('#ovOver .card');
+      if(m.height<=540)for(const d of card.querySelectorAll('details'))d.open=false;
+      card.scrollTop=0;
+    }
+  }
   function sync(g){
+    syncResult(g);
     if(!eligible(g)||g.paused){
       if(layout){
         stop();layout=null;document.body.classList.remove('flight-phone','flight-turned','flight-upright');fitStage();

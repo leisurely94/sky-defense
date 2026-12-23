@@ -339,7 +339,9 @@ window.Skyline = (() => {
     try{localStorage.setItem('skyline45',enabled?'on':'off')}catch{}
     if(!enabled)hide();
   }
+  let renderedBoss=null;
   function draw(g,dx,dy){
+    renderedBoss=null;
     if(!plate.naturalWidth||!enabled||failed||!eligible(g.playMode)||g.mode!=='play'||g.pseudoSample||g.pseudoTrial||g.showcase3D){hide();return false}
     try{
       init();reset();
@@ -404,10 +406,11 @@ window.Skyline = (() => {
       if(g.boss&&(!real||bossDomain(g.boss.skin)==="air")){
         const b=g.boss,p=project(b.x,b.y),skin=b.skin||'';
         const key=fleet[skin]?skin:fleet[skin+'C']?skin+'C':'bossWedgeC';
+        renderedBoss=b;
         place('boss',p.x,p.y,Math.min(262,Math.max(183,b.r*2.35))*p.k,Math.PI,.05*Math.sin(flightTime*2),real?key:null,real?player:null);
       }
       paint();return true;
     }catch(err){failed=true;hide();console.warn('Skyline',err);return false}
   }
-  return {advance,setReal(value){real=value},get real(){return real},draw,menu,hide,toggle,eligible,get available(){return !failed},get enabled(){return enabled&&!failed}};
+  return {hasBossModel:b=>renderedBoss===b,advance,setReal(value){real=value},get real(){return real},draw,menu,hide,toggle,eligible,get available(){return !failed},get enabled(){return enabled&&!failed}};
 })();
