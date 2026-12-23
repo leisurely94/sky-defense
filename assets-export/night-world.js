@@ -41,7 +41,10 @@ window.buildNightWorld=function(T,environment){
           c=(vec3(.008,.028,.051)+city*vec3(.25,.36,.49))*facet;
           c+=floorline*col*.07;
           vec3 light=mix(col,vec3(1.,.63,.35),step(.87,lamp));
-          float emission=step(.61,lamp)*(.14+.76*row);
+          float emission=step(.56,lamp)*(.09+.52*row);
+          float mullion=band(uv.x-.5,.435);
+          c+=city*vec3(.28,.33,.39)*mullion;
+          c+=col*.09*floorline*step(.83,fract(cell.y/6.));
           c+=light*(emission+.04)*mask+col*.034*row;
           c+=vec3(.015,.041,.064)*pow(1.-abs(dot(n,v)),2.);
         }else if(mat<1.5){
@@ -55,22 +58,33 @@ window.buildNightWorld=function(T,environment){
           float across=st.x;
           float along=st.y;
           float lane=abs(fract(across/8.)-.5);
-          float travel=along+sign(across)*tick*47.;
+          float row=floor(across/8.);
+          float travel=along+sign(across)*tick*(28.+4.*mod(abs(row),3.));
           float dash=band(lane-.48,.007)*step(.55,fract(along*.085));
-          float glint=pow(.5+.5*cos(along*.14),5.);
-          float stripe=pow(max(0.,1.-lane*2.),3.);
-          float headlights=pow(.5+.5*cos(travel*.12+floor(across/8.)*11.),16.);
-          vec3 color=across<0.?vec3(.51,.85,1.):vec3(1.,.135,.054);
-          c=vec3(.045,.074,.108)+.17*texture2D(envMapCity,vec2(.5+across*.005,.6+.23*sin(along*.03))).rgb;
-          c+=vec3(.22,.28,.36)*dash+vec3(.13,.21,.26)*glint;
-          c+=color*stripe*headlights*.74;
-          c+=hash(floor(st*2.))*.025;
+          float glint=pow(.5+.5*cos(along*.131),4.);
+          float spec=texture2D(envMapCity,vec2(.5+across*.011,.53+.31*sin(along*.016))).r;
+          c=vec3(.043,.065,.087)+vec3(.16,.18,.21)*dash;
+          c+=vec3(.22,.31,.43)*(spec*.8+glint*.43)*(.55+.45*hash(floor(st*vec2(4.,.4))));
+          c+=vec3(.46,.33,.16)*band(across,.24);
+          float spacing=42.+mod(abs(row),3.)*6.;
+          float z=mod(travel+row*17.,spacing)-spacing*.5;
+          float x=lane*8.;
+          float front=z*sign(across);
+          vec3 lamps=across>0.?vec3(.78,.91,1.):vec3(1.,.089,.028);
+          c+=lamps*exp(-abs(x-1.27)*1.52-abs(front+5.)*.115)*.68;
+          if(x<1.83&&abs(z)<3.7){
+            c=vec3(.082,.12,.16)+vec3(.14,.17,.19)*step(.82,hash(vec2(row,floor((travel+row*17.)/spacing))));
+            if(abs(front+.9)<1.05)c=vec3(.022,.052,.088);
+            if(abs(front)>2.9&&x>.68)c=front<0.?lamps:vec3(.33,.12,.09);
+          }
+          c+=lamps*exp(-abs(x-1.22)*1.5-abs(front+3.48)*.95);
+          c+=hash(floor(st*2.))*.017;
         }else if(mat<3.5){
           // Holographic advertisement follows the cylindrical facade.
           float a=st.x*.048+sin(st.y*.064+tick*.42)*1.8;
           vec3 hue=mix(vec3(.04,.78,1.),vec3(.93,.08,.62),.5+.5*cos(st.y*.076+a*.4));
           float signal=pow(abs(sin(a+.045*st.y)),12.)+.44*pow(abs(cos(a*2.-st.y*.11)),20.);
-          c=hue*(.23+.61*signal)*(.77+.23*sin(st.y*3.));
+          c=hue*(.18+.36*signal)*(.77+.23*sin(st.y*3.))+.42*texture2D(envMapCity,fract(st*.004)).rgb;
         }else if(mat<4.5){
           c=col;
         }else if(mat>5.5){
@@ -87,11 +101,17 @@ window.buildNightWorld=function(T,environment){
           // Animated lane markings along the metro, including a moving train.
           float d=mod(st.y+tick*66.,480.);
           c=vec3(.026,.06,.088);
-          if(d<100.)c=mix(vec3(.34,.46,.54),vec3(1.,.79,.49),step(.32,fract(d*.19)));
+          c+=vec3(.084,.123,.16)*(step(.83,fract(st.y*.4))+band(abs(st.x)-3.,.32));
+          if(d<114.){
+            float car=mod(d,19.);
+            c=vec3(.23,.33,.4)*step(.74,car);
+            if(abs(st.x)<2.8)c*=.53;
+            if(abs(st.x)>3.4&&car>1.)c+=vec3(.75,.55,.32)*step(.27,fract(d*.34));
+          }
         }
-        float fog=smoothstep(620.,1450.,depth);
-        float mist=.14*exp(-max(0.,world.y)*.022);
-        c=mix(c,vec3(.065,.16,.245),mist+fog*.64);
+        float fog=smoothstep(420.,1080.,depth);
+        float mist=.12*exp(-max(0.,world.y)*.022);
+        c=mix(c,vec3(.086,.161,.225),mist+fog*.69);
         gl_FragColor=vec4(c,1.);
       }`});
   const bulbs=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexColors:true,
@@ -113,6 +133,15 @@ window.buildNightWorld=function(T,environment){
       const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;
       const at=(p,t)=>[p[0]-dy*w*t/len,p[1]+dx*w*t/len,p[2]];
       quad(at(a,-.5),at(a,.5),at(b,.5),at(b,-.5),col);
+    }
+    function block(x,y,z,w,h,d,col){
+      const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[x+a*w,y,z+b*d]);
+      const top=corners.map(([a,b,c])=>[a,b+h,c]);
+      for(let i=0;i<4;i++){
+        const j=(i+1)%4;
+        quad(corners[i],corners[j],top[j],top[i],col,1,0,0,i%2?d*2:w*2,h);
+      }
+      quad(...top,0x435469,1,0,0,w*2,d*2);
     }
     function tower(x,z,w,h,n,twist,neon,sign){
       const rot=n===4?Math.PI*.25+(rnd()-.5)*.45:rnd()*tau;
@@ -147,25 +176,44 @@ window.buildNightWorld=function(T,environment){
           quad(ledge[i],ledge[k],rim[k],rim[i],neon);
         }
       }
-      if(h>66){
-        for(let j=-1;j<=1;j++){
-          const l=x+j*w*.29;
-          quad([l-3,roof+.3,z-9],[l+3,roof+.3,z-9],[l+3,roof+.3,z+9],[l-3,roof+.3,z+9],0x36516a,1,0,0,6,18);
+      if(sign||twist){
+        // Recessed lantern crown with a narrow service gallery and fins.
+        const lower=ring(1,sign?.79:.56),upper=ring(1+16/h,sign?.74:.51);
+        for(let i=0;i<n;i++){
+          const j=(i+1)%n;
+          quad(lower[i],lower[j],upper[j],upper[i],teal,0,i*11,0,11,16);
+          beam(lower[i],upper[i],1.4,0x607991);
+          quad(upper[i],upper[j],[x,roof+16,z],[x,roof+16,z],0x203448,1);
+          if(i%3===0)lamp(upper[i],neon,21);
         }
-        beam([x,roof,z],[x,roof+16,z],1.5,0x567189);
-        lamp([x,roof+17,z],0xff364d,17);
+        block(x,roof+16,z,8,7,9,0x36485c);
+        beam([x,roof+22,z],[x,roof+58,z],1.8,0x7891ad);
+        lamp([x,roof+58,z],0xff4458,32);
+      }else if(h>66){
+        const pad=w*(twist?.34:.42);
+        block(x,roof,z,pad,4,pad*.82,0x223044);
+        block(x,roof+4,z,pad*.84,3,pad*.7,0x38435b);
+        for(let j=-1;j<=1;j++){
+          const l=x+j*pad*.49;
+          block(l,roof+7,z,pad*.18,3+2*(j===0),pad*.48,0x20314b);
+        }
+        const mast=h>133?34:12;
+        beam([x,roof+10,z],[x,roof+mast+10,z],1.45,0x7185a1);
+        lamp([x,roof+mast+10,z],0xff364d,23);
         lamp(bottom[0],neon,28);
       }
     }
     function strip(fn,t,next,y,w,col,mat=2){
       const a=fn(t),b=fn(next);
-      const point=(p,s,h)=>[p[0]+s*p[2],y+h,p[1]+s*p[3]];
+      const point=(p,s,h)=>[p[0]+s*p[2],(p[4]??y)+h,p[1]+s*p[3]];
       const lane=(l,r,h,c,m)=>quad(point(a,l,h),point(a,r,h),point(b,r,h),point(b,l,h),c,m,l,t,r-l,next-t);
       lane(-w,w,0,col,mat);
       for(const s of [-1,1]){
         const k=s*w;
         quad(point(a,k,0),point(b,k,0),point(b,k,-6),point(a,k,-6),0x132237);
-        lane(k-.55,k+.55,.65,col,4);
+        lane(k-.54,k+.54,1.2,col,4);
+        quad(point(a,k,-4),point(b,k,-4),point(b,k,-3.45),point(a,k,-3.45),0x39526a);
+        if(mat===2)lane(k-s*1.6-.18,k-s*1.6+.18,.12,0x9da8ad,4);
       }
     }
     for(let z=start;z<end;z+=12){
@@ -175,13 +223,17 @@ window.buildNightWorld=function(T,environment){
         strip(t=>[curve(t)+s*(bank(t)+15),t,1,0],z,z+12,9,12,s>0?blue:amber);
         if(z%48===0)lamp(at(z,1,10),s>0?teal:amber,26);
       }
-      strip(t=>[road(t),t,1,0],z,z+12,45,25,0x72a4be);
+      strip(t=>[road(t),t,1,0],z,z+12,45,32,0x72a4be);
       strip(t=>[curve(t)-105+16*Math.cos(t*tau/period*3),t,1,0],z,z+12,67,6,0x667d94,5);
       if(z%48===0){
         for(const s of [-1,1]){
-          const x=road(z)+s*24;
-          beam([x,45,z],[x,53,z],1,0x445870);lamp([x,54,z],s>0?white:amber,19);
-          beam([x-s*9,0,z],[x-s*9,44,z],5,0x142940);
+          const x=road(z)+s*31;
+          beam([x,45,z],[x,53,z],1,0x445870);lamp([x,54,z],s>0?white:amber,32);
+          block(x-s*12,0,z,3.8,42,4,0x223c51);
+          block(x-s*12,38,z,8,5,5,0x334b5d);
+          lamp([x-s*12,4,z+5],teal,38);
+          const rail=curve(z)-105+16*Math.cos(z*tau/period*3);
+          if(s===1)block(rail,0,z,2.8,66,3,0x31485f);
         }
       }
     }
@@ -195,27 +247,30 @@ window.buildNightWorld=function(T,environment){
     // Elevated interchanges, transverse decks and real illuminated gate frames.
     for(const z0 of [-960,-240,480,960]){
       if(z0<start||z0>=end)continue;
-      const x0=road(z0);
+
       for(let x=-720;x<720;x+=16){
-        strip(t=>[t,z0+t*.22,0,1],x,x+16,80,14,0x738fae);
-        if(x%64===0){beam([x,0,z0+x*.22],[x,79,z0+x*.22],7,0x20314b);lamp([x,82,z0+x*.22+14],white,23)}
+        strip(t=>[t,z0+t*.22,0,1],x,x+16,80,18,0x738fae);
+        if(x%48===0){block(x,0,z0+x*.22,4,78,5,0x263952);lamp([x,82,z0+x*.22+17],white,34)}
       }
       for(const s of [-1,1]){
+        // Merge a two-lane slip road into the upper crossing with a cubic grade.
         const path=t=>{
-          const a=t/79;return [x0+s*82+79*Math.cos(a),z0+80*s+92*Math.sin(a),Math.cos(a),Math.sin(a)]};
-        for(let j=0;j<52;j++){
-          const a=j*tau/52*79;
-          strip(path,a,(j+1)*tau/52*79,55,9,0x789ab6);
-          if(j%6===0){const [x,z]=path(a);lamp([x,56,z],amber,19);beam([x,0,z],[x,55,z],4,0x182b41)}
+          const u=t/240,v=1-u;
+          const z1=z0+s*198,x1=road(z1)+s*23,x2=road(z0)+s*190,z2=z0+x2*.22+s*9;
+          const x=v*v*v*x1+3*v*v*u*(x1+s*24)+3*v*u*u*(x2-s*111)+u*u*u*x2;
+          const z=v*v*v*z1+3*v*v*u*(z1-s*150)+3*v*u*u*(z2-s*24)+u*u*u*z2;
+          const a=u*Math.PI/2;
+          return [x,z,Math.cos(a),Math.sin(a),45.12+35*u*u*(3-2*u)];
+        };
+        for(let j=0;j<40;j++){
+          const t=j*6;
+          strip(path,t,t+6,0,8,0x7597af);
+          if(j%6===3){
+            const [x,z,dx,dz,y]=path(t);
+            lamp([x+dx*8,y+2,z+dz*8],amber,24);
+            block(x,0,z,3,y-1,3,0x233b50);
+          }
         }
-      }
-      const z=z0+143,c=road(z);
-      const arch=[[-46,43],[-46,94],[-28,117],[28,117],[46,94],[46,43]];
-      for(let i=1;i<arch.length;i++){
-        const pt=(k,d)=>[c+arch[k][0],arch[k][1],z+d];
-        beam(pt(i-1,0),pt(i,0),12,0x12243e);
-        beam(pt(i-1,1),pt(i,1),2,pink);beam(pt(i-1,8),pt(i,8),1,teal);
-        lamp(pt(i,2),pink,36);
       }
     }
     const geo=new T.BufferGeometry();
@@ -229,26 +284,35 @@ window.buildNightWorld=function(T,environment){
   for(let z=-1200;z<1200;z+=480){
     const tile=segment(z,z+480);sections.push([tile,z+240]);scene.add(tile);
   }
+  // Reflect actual viaducts and skyline into a reduced-resolution water pass.
+  const target=new T.WebGLRenderTarget(512,288,{depthBuffer:true});
+  const mirror=new T.PerspectiveCamera(),vp=new T.Matrix4();
   const river=new T.Mesh(new T.PlaneGeometry(3000,4400),new T.ShaderMaterial({
-    uniforms:{...common,dist:progress},
-    vertexShader:`varying vec2 st;void main(){st=vec2(position.x,-position.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec2 st;uniform sampler2D envMapCity;uniform float tick,dist;
+    uniforms:{...common,dist:progress,reflectionMap:{value:target.texture},mirrorVP:{value:vp}},
+    vertexShader:`uniform mat4 mirrorVP;varying vec4 projected;varying vec2 st;
+    void main(){vec4 p=modelMatrix*vec4(position,1.);st=p.xz;projected=mirrorVP*p;gl_Position=projectionMatrix*viewMatrix*p;}`,
+    fragmentShader:`varying vec4 projected;varying vec2 st;uniform sampler2D reflectionMap;uniform float tick,dist;
     void main(){
       float z=st.y-dist;
-      float ripple=sin(z*.98+sin(st.x*.23+tick)*1.8+tick*2.)*.005+sin(z*.61+st.x*.08)*.004;
-      ripple+=.009*sin(st.x*.09+z*.37+3.*sin(st.x*.067+z*.28+tick));
-      vec2 uv=vec2(.5+st.x*.002+ripple,.64+.16*sin(z*.012)+ripple*2.);
-      vec3 c=texture2D(envMapCity,uv).rgb*vec3(.28,.48,.61);
-      float glint=pow(.5+.5*cos(st.x*.1+z*.004+ripple*49.),6.);
-      c+=vec3(.09,.19,.31)*glint*(.6+18.*ripple);
-      float bend=68.*sin(z*.005236+.6)+42.*cos(z*.002618);
-      float x=st.x-bend+ripple*490.;
-      c+=vec3(.56,.052,.255)*exp(-abs(x+102.)*.061)*(.48+21.*ripple);
-      c+=vec3(.024,.32,.55)*exp(-abs(x-100.)*.052)*(.6+20.*ripple);
-      gl_FragColor=vec4(c+vec3(.006,.02,.05),1.);
+      float ripple=.003*sin(z*1.54+sin(st.x*.21+tick)*2.1+tick*2.)+.002*sin(z*.82+st.x*.35);
+      ripple+=.004*sin(st.x*.09+z*.57+3.*sin(st.x*.067+z*.28+tick));
+      vec2 uv=projected.xy/projected.w*.5+.5+vec2(ripple*.39,ripple);
+      vec3 r=texture2D(reflectionMap,uv).rgb;
+      r+=texture2D(reflectionMap,uv+vec2(.001,.009)).rgb*.45;
+      vec3 c=vec3(.014,.036,.056)+r*vec3(.43,.49,.54);
+      c+=vec3(.024,.056,.071)*(.5+ripple*58.);
+      gl_FragColor=vec4(c,1.);
     }`
   }));river.rotation.x=-Math.PI/2;scene.add(river);
-  return {scene,update(distance,time){
+  return {scene,reflect(renderer,camera){
+    mirror.position.copy(camera.position);mirror.position.y*=-1;
+    mirror.rotation.set(Math.PI/4,0,-camera.rotation.z);
+    mirror.projectionMatrix.copy(camera.projectionMatrix);
+    mirror.updateMatrixWorld();vp.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
+    river.visible=false;
+    renderer.setRenderTarget(target);renderer.render(scene,mirror);
+    renderer.setRenderTarget(null);river.visible=true;
+  },update(distance,time){
     clock.value=time;progress.value=distance;
     for(const [tile,center] of sections){
       const z=((distance+center+1440)%period+period)%period-1440;

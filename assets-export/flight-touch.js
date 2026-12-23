@@ -22,7 +22,7 @@ window.FlightTouch=(()=>{
   function down(e){
     if(!layout||G.paused||drag||e.target!==ui)return;
     e.preventDefault();ensureAudio();const [x,y]=pos(e);
-    const start=isJungleShowcase3D()?pseudoProjectPoint(G.x,G.y):G;
+    const start=onFlightPlane()||isJungleShowcase3D()?pseudoProjectPoint(G.x,G.y):G;
     drag={id:e.pointerId,x,y,tx:start.x,ty:start.y};
     ui.setPointerCapture(e.pointerId);
     dial.hidden=false;dial.style.left=x+'px';dial.style.top=y+'px';
