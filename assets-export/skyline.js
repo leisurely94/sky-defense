@@ -293,7 +293,7 @@ window.Skyline = (() => {
       try{
         init();reset();renderer.setSize(960,1200,false);
         aspectX=1;camera.fov=38;camera.rotation.z=0;
-        camera.position.set(-110,flight+460,460);camera.updateMatrixWorld();city(0);camera.aspect=.8;camera.updateProjectionMatrix();
+        camera.position.set(-95,flight+385,385);camera.updateMatrixWorld();city(0);camera.aspect=.8;camera.updateProjectionMatrix();
         const plane=place('pilot',576,316,352,-.59,-.32,'player');
         plane.rotation.x=.14;
         place('wing',216,476,100,-.59,-.32);place('wing',920,382,82,-.59,-.32);
@@ -353,7 +353,7 @@ window.Skyline = (() => {
       if(c.width!==w||c.height!==h)renderer.setSize(w,h,false);
       aspectX=m?m.playW/width:1;
       camera.aspect=width/height;
-      camera.fov=real?31:2*Math.atan(Math.tan(19*Math.PI/180)*aspectX)*180/Math.PI;
+      camera.fov=real?40:2*Math.atan(Math.tan(19*Math.PI/180)*aspectX)*180/Math.PI;
       camera.updateProjectionMatrix();
       Object.assign(c.style,{display:'block',left:(m?0:(rect.left-parent.left)/zoom)+'px',top:(m?m.top:(rect.top-parent.top)/zoom)+'px',width:width+'px',height:height+'px',transform:'translate('+dx/W*aspectX*100+'%,'+dy/H*100+'%)'});
       cv.parentElement.classList.add('sky-live');
@@ -363,8 +363,8 @@ window.Skyline = (() => {
       lastTime=now;lastX=g.x;
       if(real){
         const follow=g.paused?0:1-Math.exp(-6*dt);
-        camX+=((g.x-576)*.2-bank*24-camX)*follow;
-        camZ+=((g.y-460)*.17-camZ)*follow;
+        camX+=((g.x-576)*.12-bank*16-camX)*follow;
+        camZ+=((g.y-590)*.12-camZ)*follow;
         camera.position.set(camX,flight+385,385+camZ);
         camera.rotation.z=bank*.054;
         tide.value=flightTime;world.update(distance,flightTime);
