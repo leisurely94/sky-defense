@@ -209,6 +209,12 @@ window.Skyline = (() => {
       lightPos.needsUpdate=true;
     };
   }
+  let real=true,world,aspectX=1,aspectY=1,flightTime=0,distance=0,camX=0,camZ=0;
+  function advance(g,step){
+    if(!enabled||g.showcase3D||!real)return;
+    flightTime+=step;
+    distance+=step*(82+48*(1-g.y/H));
+  }
   function init(){
     if(renderer)return;
     renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
@@ -220,7 +226,7 @@ window.Skyline = (() => {
     camera.position.set(0,flight+460,460);camera.rotation.x=-Math.PI/4;
     camera.updateMatrixWorld();
 
-    city=interchange();
+    city=interchange();world=buildNightWorld(T,reflection);world.update(0,0);
     models=new T.Scene();
     shadow=new T.MeshBasicMaterial({color:0x041428,side:T.DoubleSide,transparent:true,opacity:.14,depthWrite:false});
     // Three.js assigns random UUIDs on creation. Warm the pool before a run.
@@ -239,10 +245,10 @@ window.Skyline = (() => {
   function place(id,x,y,width,yaw,roll=0){
     const i=used[id]||0;used[id]=i+1;
     const {body,shade}=pool[id][i]||allocate(id);
-    point.set(2*x/W-1,1-2*y/H,.5).unproject(camera).sub(camera.position);
+    point.set((2*x/W-1)*aspectX,(1-2*y/H)*aspectY,.5).unproject(camera).sub(camera.position);
     point.multiplyScalar((flight-camera.position.y)/point.y).add(camera.position);
     const depth=(camera.position.y-flight+camera.position.z-point.z)*Math.SQRT1_2;
-    const scale=width*2*depth*Math.tan(19*Math.PI/180)/H/({boss:170,light:86,heavy:124}[id]||110);
+    const scale=width*2*depth*aspectY*Math.tan(camera.fov*Math.PI/360)/H/({boss:170,light:86,heavy:124}[id]||110);
     body.position.copy(point);body.scale.setScalar(scale);
     body.rotation.set(0,yaw,roll,'YXZ');body.visible=true;
     shade.position.set(point.x+25,6,point.z-15);shade.scale.set(scale,.001,scale);
@@ -252,7 +258,7 @@ window.Skyline = (() => {
   // A separate depth pass keeps roof antennas below the flight layer.
   function paint(){
     renderer.autoClear=true;
-    renderer.render(scene,camera);
+    renderer.render(real?world.scene:scene,camera);
     renderer.autoClear=false; renderer.clearDepth();
     renderer.render(models,camera);
   }
@@ -317,19 +323,38 @@ window.Skyline = (() => {
     if(!plate.naturalWidth||!enabled||failed||!eligible(g.playMode)||g.mode!=='play'||g.pseudoSample||g.pseudoTrial||g.showcase3D){hide();return false}
     try{
       init();reset();
-      const c=renderer.domElement,ratio=Math.min(1.5,cv.width/W),w=Math.round(W*ratio),h=Math.round(H*ratio);
-      if(c.width!==w||c.height!==h)renderer.setSize(w,h,false);
+      const c=renderer.domElement,m=FlightTouch.layout;
       const rect=cv.getBoundingClientRect(),parent=cv.parentElement.getBoundingClientRect();
       const zoom=Number(cv.parentElement.style.zoom)||1;
-      Object.assign(c.style,{display:'block',left:(rect.left-parent.left)/zoom+'px',top:(rect.top-parent.top)/zoom+'px',width:rect.width/zoom+'px',height:rect.height/zoom+'px',transform:'translate('+dx/W*100+'%,'+dy/H*100+'%)'});
+      const wide=m&&m.width>=m.height;
+      const width=wide?m.width:m?m.playW:rect.width/zoom,height=m?m.playH:rect.height/zoom;
+      const ratio=m?Math.min(devicePixelRatio,2,1500/width):Math.min(1.5,cv.width/W)*W/width;
+      const w=Math.max(1,Math.round(width*ratio)),h=Math.max(1,Math.round(height*ratio));
+      if(c.width!==w||c.height!==h)renderer.setSize(w,h,false);
+      aspectX=m?m.playW/width:1;
+      camera.aspect=width/height;
+      camera.fov=real?38:2*Math.atan(Math.tan(19*Math.PI/180)*aspectX)*180/Math.PI;
+      camera.updateProjectionMatrix();
+      Object.assign(c.style,{display:'block',left:(m?0:(rect.left-parent.left)/zoom)+'px',top:(m?m.top:(rect.top-parent.top)/zoom)+'px',width:width+'px',height:height+'px',transform:'translate('+dx/W*aspectX*100+'%,'+dy/H*100+'%)'});
       cv.parentElement.classList.add('sky-live');
       panels(rect,g);
       const now=performance.now(),dt=Math.min(.08,(now-lastTime)/1000);
       if(!g.paused)bank+=(Math.max(-.54,Math.min(.54,(lastX-g.x)/Math.max(1,dt*720)))-bank)*(1-Math.exp(-10*dt));
       lastTime=now;lastX=g.x;
-      tide.value=g.levelTime;city(g.levelTime);
-      camera.position.z=480-76*Math.min(1,g.bgScroll/560);
-      camera.position.x=(g.x-576)*.04;camera.updateMatrixWorld();
+      if(real){
+        const follow=g.paused?0:1-Math.exp(-6*dt);
+        camX+=((g.x-576)*.2-bank*24-camX)*follow;
+        camZ+=((g.y-460)*.17-camZ)*follow;
+        camera.position.set(camX,flight+460,460+camZ);
+        camera.rotation.z=bank*.054;
+        tide.value=flightTime;world.update(distance,flightTime);
+      }else{
+        tide.value=g.levelTime;city(g.levelTime);
+        camera.rotation.z=0;
+        camera.position.z=480-76*Math.min(1,g.bgScroll/560);
+        camera.position.x=(g.x-576)*.04;
+      }
+      camera.updateMatrixWorld();
       {
         const pilot=place(prototype[g.wallet.aircraft]?g.wallet.aircraft:'pilot',g.x,g.y,101,bank*.16,bank);
         pilot.material.uniforms.pulse.value=g.invuln>0?.5+.5*Math.sin(g.invuln*19):0;
@@ -346,5 +371,5 @@ window.Skyline = (() => {
       paint();return true;
     }catch(err){failed=true;hide();console.warn('Skyline',err);return false}
   }
-  return {draw,menu,hide,toggle,eligible,get available(){return !failed},get enabled(){return enabled&&!failed}};
+  return {advance,setReal(value){real=value},get real(){return real},draw,menu,hide,toggle,eligible,get available(){return !failed},get enabled(){return enabled&&!failed}};
 })();
